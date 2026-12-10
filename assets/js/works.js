@@ -47,6 +47,7 @@
     host.innerHTML = '';
     var frag = document.createDocumentFragment();
     var lastYear = '';
+    var grid = null;
     list.forEach(function (w) {
       var year = String(w.date).slice(0, 4);
       if (year !== lastYear) {
@@ -55,6 +56,9 @@
         h.className = 'yhead';
         h.innerHTML = '<span class="yr">' + esc(year) + '</span><span class="line"></span>';
         frag.appendChild(h);
+        grid = document.createElement('div');
+        grid.className = 'ygroup-grid';
+        frag.appendChild(grid);
       }
       var a = document.createElement('a');
       a.className = 'work';
@@ -66,7 +70,7 @@
           '<div class="meta">' + esc(w.date) + ' · ' + esc(WCATS[w.category] || w.category) + '</div>' +
           (w.desc ? '<p>' + esc(w.desc) + '</p>' : '') +
         '</div>';
-      frag.appendChild(a);
+      grid.appendChild(a);
     });
     host.appendChild(frag);
   }

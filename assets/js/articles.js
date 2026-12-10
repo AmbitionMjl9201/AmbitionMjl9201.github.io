@@ -62,6 +62,7 @@
 
     var frag = document.createDocumentFragment();
     var lastYear = '';
+    var grid = null;
     list.forEach(function (a) {
       var year = String(a.date).slice(0, 4);
       if (year !== lastYear) {
@@ -70,6 +71,9 @@
         h.className = 'yhead';
         h.innerHTML = '<span class="yr">' + esc(year) + '</span><span class="line"></span>';
         frag.appendChild(h);
+        grid = document.createElement('div');
+        grid.className = 'ygroup-grid';
+        frag.appendChild(grid);
       }
       var el = document.createElement('a');
       el.className = 'post';
@@ -84,7 +88,7 @@
             '<span class="tag">' + esc(CATS[a.category] || a.category) + '</span>' +
           '</div>' +
         '</div>';
-      frag.appendChild(el);
+      grid.appendChild(el);
     });
     host.appendChild(frag);
   }
