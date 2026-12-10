@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>被机械论害了 - 吾之野望のBlog</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .note-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 0;
+        }
+
+        .note-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .note-icon {
+            width: 60px;
+            height: 60px;
+            padding: 12px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .note-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: #FF1493;
+        }
+
+        .note-title {
+            color: #FF1493;
+            font-size: 2rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .note-date {
+            color: var(--secondary-pink);
+            font-size: 0.95rem;
+            margin-left: auto;
+            padding: 0.5rem 1.2rem;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 12px;
+            align-self: flex-start;
+        }
+
+        .note-content {
+            line-height: 1.8;
+            margin-top: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .note-content p {
+            margin: 1.5rem 0;
+            opacity: 0.9;
+            text-indent: 2em;
+        }
+
+        .note-content::after {
+            content: '';
+            display: block;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-pink), transparent);
+            margin: 3rem 0;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .note-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .note-date {
+                margin: 1rem auto 0;
+            }
+
+            .note-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="home-sidebar">
+        <div class="sidebar-header">
+            <img src="../波奇酱3-1.jpg" alt="头像" class="avatar">
+            <h2 class="sidebar-name">吾之野望</h2>
+            <p class="sidebar-bio">畅游游戏世界，重塑数字生活</p>
+        </div>
+
+        <nav class="sidebar-links">
+            <a href="../index.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                首页
+            </a>
+            <a href="../about.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                关于
+            </a>
+            <a href="../notes.html" class="active">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 5h16v2H4V5z"/>
+                </svg>
+                笔记
+            </a>
+            <a href="https://space.bilibili.com/233399930/upload/opus"
+                target="_blank" 
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+                文章
+            </a>
+            <a href="https://store.steampowered.com/curator/45339980/"
+                target="_blank" 
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                鉴赏
+            </a>
+            <a href="../games.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 12c0-1.1.9-2 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2v6c0 1.1.9 2 2 2h8v-6H8v-2h8v2h2zm-6-8h2v4h-2V4zm-4 0h2v4h-2V4zm8 14h-8v-6h8v6z"/>
+                </svg>
+                游戏馆
+            </a>
+            <a href="javascript:history.back()" class="sidebar-back-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                返回列表
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="https://github.com/AmbitionMjl9201" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.68-.22.68-.48 0-.24-.01-1.04-.01-2.04-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.53 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.68.92.68 1.85 0 1.34-.01 2.41-.01 2.74 0 .26.18.58.69.48A10 10 0 0 0 12 2z"/>
+                </svg>
+                GitHub
+            </a>
+            <a href="https://steamcommunity.com/id/AmbitionMjl9201/" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.7 8.34l-1.23 4.72L21 16.7l-4.75-.61L17.7 8.34m-7.4-.97L5.3 13.06l-4.1-1.68L8.66 6.7l2.64.66M19 2.01L7.85 5.56 3.12 1.24 19 2.01M1.92 15.01l2.84-2.82 1.43 1.43-2.84 2.82-1.43-1.43m18.73-1.43l-1.43-1.43 2.84-2.82 1.43 1.43-2.84 2.82M11 18.96l-6-2.25 1.33-3.64 6 2.25-1.33 3.64"/>
+                </svg>
+                Steam
+            </a>
+            <a href="https://space.bilibili.com/233399930" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                </svg>
+                bilibili
+            </a>
+        </div>
+    </aside>
+
+    <main class="home-container">
+        <div class="note-container">
+            <div class="glass-card">
+                <div class="note-header">
+                    <div class="note-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-11H9v2h4v3h2V9h4V7h-6V4h-2v3z" fill="#FF1493"/>
+                        </svg>
+                    </div>
+                    <h1 class="note-title">被机械论害了</h1>
+                    <div class="note-date">2025.05.16</div>
+                </div>
+
+                <div class="note-content">
+                    
+                        <p>这辈子就是被机械论害了。</p>
+                        <p>在机械论的世界观里，世界是一台精密的机器，当“神”（最高意志）波动发条，一切都会尽然有序地运行。</p>
+                        <p>也就是说，作为相信机械论的人，认为任何事件的发生都有其明确的前因后果。</p>
+                        <div class="block-quote-inline">
+                            <svg class="bq-icon" viewBox="0 0 24 24">
+                                <path d="M6 17h3l2-4V7H5v6h3m8 0h3l2-4V7h-6v6h3m-7 0h3l2-4V7H8v6z"/>
+                            </svg>
+                            <p class="bq-content">
+                                机械论（Mechanism）与“目的论”相对，是一种用机械力学原理解释自然界一切现象中的运动的哲学理论。这种思想在古希腊德谟克里特的原子论中已有萌芽，认为原子具有形状，它在空间中运动，并相互联系、集合，有些带钩的原子还可勾在一起。
+                            </p>
+                        </div>
+                        <p> </p>
+                        <p>但是我们在学校接受的知识，大多数都是建立在原子论和还原论的基础上。</p>
+                        <p>原子论认为世界的本原是不可分割的微小颗粒，原子的数量无限，但性质相同，它们之间的差异仅在于形状、位置和次序，万物的生成和消亡只是原子的聚散。</p>
+                        <div class="block-quote-inline">
+                            <svg class="bq-icon" viewBox="0 0 24 24">
+                                <path d="M6 17h3l2-4V7H5v6h3m8 0h3l2-4V7h-6v6h3m-7 0h3l2-4V7H8v6z"/>
+                            </svg>
+                            <p class="bq-content">
+                                原子论（Atomism）认为原子的数目是无穷的，它们之间没有性质的区别，只有形状、体积和序列的不同。运动是原子固有的属性。原子永远运动于无限的虚空之中，它们互相结合起来，就产生了各种不同的复合物。原子分离，物体便归于消灭。
+                            </p>
+                        </div>
+                        <p>而还原论主张通过对组成事物的基本元素的研究，解释和预测整体的性质和行为，比如将生物体分解为细胞、分子，进而研究原子和基本粒子。</p>
+                        <p>大体来说就是，还原论认为从微观到宏观，每上升一个层次，都是前一个层次的叠加和相互作用的结果。</p>
+                        <div class="block-quote-inline">
+                            <svg class="bq-icon" viewBox="0 0 24 24">
+                                <path d="M6 17h3l2-4V7H5v6h3m8 0h3l2-4V7h-6v6h3m-7 0h3l2-4V7H8v6z"/>
+                            </svg>
+                            <p class="bq-content">
+                                还原论或还原主义（英语：Reductionism，又译化约论），是一种哲学思想，认为复杂的系统、事物、现象可以将其化解为各部分之组合来加以理解和描述。
+                            </p>
+                        </div>
+                        <p>所以我们自然而然产生了类似机械论的世界观。</p>
+                        <p> </p>
+                        <p>但是还有个视角，我忘记叫什么了，反正是认为世界是由基本的组件和基本的关系连接起来的。</p>
+                        <p>就像经济学说的，两个人靠自利连接在一起。</p>
+                        <p>但是就会很奇怪，为什么这种草台班子一样的系统居然能运行良好。</p>
+                        <p>我们每个人作为社会的一员，其实是靠自利连接起来的，如果一个人不能满足别人的自利，就无法达成连接，也会消亡。</p>
+                        <p> </p>
+                        <p>我在想，是不是因为，作为拥有类似机械论的世界观的人，才不能容忍这样的世界的“不够完美”。</p>
+                        <p>也就是说，应该不是我错了，而是，我的视角和其他人不同。</p>
+                        <p>就是说，世界并非我所认为的那样——是理性的产物。而是非理性的塑造。</p>
+                        <p> </p>
+                        <p>我从小就因为经历对这个世界产生了一种隐隐约约的认知（x）</p>
+                        <p>实际上的世界就如同雪花——水分子在特定条件下自动排列，形成六边形的完美对称图案。</p>
+                        <p>直接解释的话，我感觉根据我做倒狗的经验，世界就像买家和卖家根据价格调整决策，最后实现供需平衡。</p>
+                        <p>这个概念叫“自组织系统”。</p>
+                        <div class="block-quote-inline">
+                            <svg class="bq-icon" viewBox="0 0 24 24">
+                                <path d="M6 17h3l2-4V7H5v6h3m8 0h3l2-4V7h-6v6h3m-7 0h3l2-4V7H8v6z"/>
+                            </svg>
+                            <p class="bq-content">
+                                自组织系统(self-organizing system)， 一种高级的有组织系统。它不需外力的干预，能自行建立秩序，提高有序度，从一种组织状态内另一种组织状态转变。
+                            </p>
+                        </div>
+                        <p>也就是说，世界就像自组织系统，是分散化的，没有领导者，没有中央控制，都是局部简单规则来维持全局的运转。</p>
+                        <p>所以这个世界根本没有我想象里那么精密。</p>
+                        <p>所以就会产生混乱和秩序并存的样子吧。</p>
+
+                        <style>
+                        .block-quote-inline {
+                            display: inline-block;
+                            width: 100%;
+                            max-width: 800px;
+                            margin: 1.5rem auto;
+                            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+                            background: rgba(255, 105, 180, 0.06);
+                            border-left: 3px solid var(--primary-pink);
+                            border-radius: 8px;
+                            position: relative;
+                            font-size: 0.95rem;
+                            line-height: 1.7;
+                            color: var(--secondary-pink);
+                            transition: all 0.25s ease;
+                            overflow: hidden;
+                            isolation: isolate;
+                        }
+                        
+                        .block-quote-inline:hover {
+                            background: rgba(255, 105, 180, 0.12);
+                            transform: translateX(5px);
+                            box-shadow: 4px 4px 0 rgba(255, 105, 180, 0.05);
+                        }
+                        
+                        .bq-icon {
+                            position: absolute;
+                            left: 1rem;
+                            top: 1.2rem;
+                            width: 20px;
+                            height: 20px;
+                            fill: var(--primary-pink);
+                            opacity: 0.7;
+                            transform: rotate(10deg);
+                        }
+                        
+                        .bq-content {
+                            margin: 0;
+                            padding: 0.5rem 0;
+                            position: relative;
+                        }
+                        
+                        .bq-content::before {
+                            content: '“';
+                            position: absolute;
+                            left: -1.8rem;
+                            top: 0.3rem;
+                            font-size: 2.5rem;
+                            color: var(--primary-pink);
+                            opacity: 0.2;
+                            line-height: 1;
+                            font-family: serif;
+                        }
+                        
+                        @media (max-width: 768px) {
+                            .block-quote-inline {
+                                padding: 1rem 1.2rem 1rem 3rem;
+                                margin: 1.2rem auto;
+                                font-size: 0.92rem;
+                            }
+                        
+                            .bq-icon {
+                                left: 0.8rem;
+                                width: 18px;
+                                height: 18px;
+                            }
+                        
+                            .bq-content::before {
+                                left: -1.6rem;
+                                font-size: 2rem;
+                            }
+                        }
+                        </style>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="scrollToTop()">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+            </svg>
+        </button>
+    </main>
+
+    <script>
+        document.querySelectorAll('.sidebar-back-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.history.back();
+            });
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const backToTop = document.querySelector('.back-to-top');
+            backToTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+        });
+
+        document.querySelector('.avatar').addEventListener('click', () => {
+            window.open('https://space.bilibili.com/233399930', '_blank');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>【叛乱：沙漠风暴】服务器配置文件Game.ini及地图参数指南 · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>【叛乱：沙漠风暴】服务器配置文件Game.ini及地图参数指南</h1>
+      <div class="meta"><span>2024-08-02</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/960872454313476116" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>不能单独食用，请移步</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>一.配置文件</h2>
+<p>本条目来自以下Steam指南</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/e60d27214109b2dc847f1f60b8c519d2233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>在服务器路径Insurgency/Saved/Config/Server找到Game.ini文件进行修改</p>
+<pre><code>[Rcon]
+bEnabled=False
+Password=
+ListenPort=27015
+bUseBroadcastAddress=True
+ListenAddressOverride=0.0.0.0
+bAllowConsoleCommands=True
+MaxPasswordAttempts=3
+IncorrectPasswordBanTime=30
+; 远程管理服务器[/script/insurgency.inscoopmode]
+AIDifficulty=0.5
+; AI难度（0-1之间）
+bUseVehicleInsertion=True
+; 开局是否开车进场(部分地图)
+FriendlyBotQuota=5
+; PVE友军机器人补充到总共几个人为止。例如此值为5，真人玩家有2个，那么就会补充3个电脑。另外要bBots=True （在下面找）这个才会生效。
+MinimumEnemies=4
+; 最小敌人生成数量，具体数量和友军人数挂钩。例如只有1名玩家，那么敌人数就是这个数。
+MaximumEnemies=16
+; 最大敌人生成数量[/script/insurgency.insgamemode]
+ServerHostname=Insurgency Sandstorm Server
+bKillFeed=False
+; 显示右上角击杀提示，默认False
+bKillFeedSpectator=True
+; 观察者显示右上角击杀提示
+bKillerInfo=True
+; 显示击杀者ID和所用武器
+bKillerInfoRevealDistance=False
+; 显示击杀者距离
+TeamKillLimit=3
+; tk几个后踢出
+TeamKillGrace=0.20
+TeamKillReduceTime=90
+bDeadSay=False
+; 死人允许打字
+bDeadSayTeam=True
+bVoiceAllowDeadChat=False
+bVoiceEnemyHearsLocal=True
+ObjectiveCaptureTime=30
+; 占点时间（秒）
+ObjectiveResetTime=-1
+; 多久无人站点时间会倒退，负数关。
+ObjectiveSpeedup=0.25
+; 每多一个人占点加速的倍数
+ObjectiveMaxSpeedupPlayers=4
+; 最大占点加速人数[/script/insurgency.insmultiplayermode]
+RoundLimit=10
+; 最大局数（pve超过这个局数没赢就算输）
+WinLimit=1
+; 赢所需的局数/分数（pvp时）
+PreRoundTime = 13
+; 每局开始前（坐车）的时间（秒） ps:如果开了开局坐车，那么车到终点前，时间越长开得越远。
+RoundTime=300
+; 每局时间
+bAllowFriendlyFire=True
+; 友军伤害开关
+FriendlyFireModifier=1.00
+; 友伤伤害率
+FriendlyFireReflect=0.00
+; 友伤反弹率
+bMapVoting=True
+; 游戏结束后地图投票
+bUseMapCycle=True
+bBots = False
+; 是否允许AI参战【PVE似乎允许这个才会补队友,但是开了之后一些其它配置会变（例如敌人数可能会被限死），所以不建议开】
+BotQuota = Varies
+; pvp模式两边都补够这个数的机器人
+InitialSupply=10
+; 第一局开始时军盲（补给）点
+MaximumSupply=20
+; 最大军盲（补给）点
+bSupplyGainEnabled=true
+; 整个对局进行中可获得军盲点
+bAwardSupplyInstantly=False
+; 军盲点立即获得（不用等下一局直接找补给箱就能用）
+SupplyGainFrequency=150
+; 每获得多少分数就获得1军盲点
+IdleLimit = 300
+; 挂机xx秒后踢出
+IdleLimitLowReinforcements = 150
+; 低增援的情况下挂机xx秒后踢出
+PostRoundTime = 8
+; 每局结束后看数据的时间
+GameStartingIntermissionTime = 7
+; 游戏开始前（第一局上车之前）预备的时间[/script/insurgency.inspushgamemode]
+RoundTimeExtension=300
+AttackerWavesPerObjective=5
+AttackerWaveDPR=0.25
+AttackerWaveTimer=20
+DefenderWavesPerObjective=5
+DefenderWaveDPR=0.25
+DefenderWaveTimer=35
+LastStandSetupDelay=10
+AdvanceAttackerSpawnsDelay=30[/script/insurgency.insskirmishgamemode]
+DefaultReinforcementWaves=5
+CaptureBonusWaves=1[/script/insurgency.inscheckpointgamemode]
+DefendTimer=75
+; 防守敌人反击的时间。如果不喜欢守点的设定直接调1(调0时间会变无限……)
+DefendTimerFinal=150
+; 最后一个点守点时间。如果不喜欢守点的设定直接调1
+RetreatTimer=10
+RespawnDPR=0.10
+RespawnDelay=20
+PostCaptureRushTimer=30
+CounterAttackRespawnDPR=0.20
+CounterAttackRespawnDelay=20
+ObjectiveTotalEnemyRespawnMultiplierMin=1.00
+ObjectiveTotalEnemyRespawnMultiplierMax=1.00
+FinalCacheBotQuotaMultiplier=1.50
+;最后一个点敌人倍数
+bCounterAttackReinforce=False</code></pre>
+<figure data-original="http://i0.hdslb.com/bfs/article/4aa545dccf7de8d4a93c2b2b8e3265ac0a26d216.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>二.地图参数</h2>
+<p>对于<strong>Checkpoint模式</strong>，“Insurgents”和“Security”指的是你所扮演的派系。</p>
+<p>对于<strong>Push模式</strong>，派系名称代表你攻击的队伍。</p>
+<p>大多数地图的<strong>Firefight模式</strong>将包含West和East两种布局。</p>
+<p><strong>灯光场景</strong></p>
+<p>除了白天场景外，还提供夜间场景。</p>
+<p>调整服务器启动命令行，Lighting=，有效值为Night或Day。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><strong>Bab</strong></p>
+<p>Scenario_Bab_Checkpoint_Insurgents</p>
+<p>Scenario_Bab_Checkpoint_Security</p>
+<p>Scenario_Bab_Domination</p>
+<p>Scenario_Bab_Firefight_East</p>
+<p>Scenario_Bab_Outpost</p>
+<p>Scenario_Bab_Push_Insurgents</p>
+<p>Scenario_Bab_Push_Security</p>
+<p>Scenario_Bab_Ambush</p>
+<p>Scenario_Bab_Survival</p>
+<p>Scenario_Bab_Defusal</p>
+<p><strong>Citadel</strong></p>
+<p>Scenario_Citadel_Ambush</p>
+<p>Scenario_Citadel_Checkpoint_Insurgents</p>
+<p>Scenario_Citadel_Checkpoint_Security</p>
+<p>Scenario_Citadel_Domination</p>
+<p>Scenario_Citadel_Firefight_East</p>
+<p>Scenario_Citadel_Outpost</p>
+<p>Scenario_Citadel_Push_Insurgents</p>
+<p>Scenario_Citadel_Push_Security</p>
+<p>Scenario_Citadel_Survival</p>
+<p>Scenario_Citadel_Defusal</p>
+<p>Scneario_Citadel_TDM_Small</p>
+<p>Scenario_Citadel_Frontline</p>
+<p><strong>Crossing (Canyon)</strong></p>
+<p>Scenario_Crossing_Ambush</p>
+<p>Scenario_Crossing_Checkpoint_Insurgents</p>
+<p>Scenario_Crossing_Checkpoint_Security</p>
+<p>Scenario_Crossing_Domination</p>
+<p>Scenario_Crossing_Firefight_West</p>
+<p>Scenario_Crossing_Frontline</p>
+<p>Scenario_Crossing_Outpost</p>
+<p>Scenario_Crossing_Push_Insurgents</p>
+<p>Scenario_Crossing_Push_Security</p>
+<p>Scenario_Crossing_Skirmish</p>
+<p>Scenario_Crossing_Team_Deathmatch</p>
+<p>Scenario_Crossing_Defusal</p>
+<p>Scenario_Crossing_FFA</p>
+<p><strong>Farmhouse</strong></p>
+<p>Scenario_Farmhouse_Ambush</p>
+<p>Scenario_Farmhouse_Checkpoint_Insurgents</p>
+<p>Scenario_Farmhouse_Checkpoint_Security</p>
+<p>Scenario_Farmhouse_Domination</p>
+<p>Scenario_Farmhouse_Firefight_East</p>
+<p>Scenario_Farmhouse_Firefight_West</p>
+<p>Scenario_Farmhouse_Frontline</p>
+<p>Scenario_Farmhouse_Push_Insurgents</p>
+<p>Scenario_Farmhouse_Push_Security</p>
+<p>Scenario_Farmhouse_Skirmish</p>
+<p>Scenario_Farmhouse_Survival</p>
+<p>Scenario_Farmhouse_Team_Deathmatch</p>
+<p>Scenario_Farmhouse_Range</p>
+<p>Scenario_Farmhouse_Outpost</p>
+<p>Scenario_Farmhouse_Defusal</p>
+<p><strong>Gap</strong></p>
+<p>Scenario_Gap_Ambush</p>
+<p>Scenario_Gap_Checkpoint_Insurgents</p>
+<p>Scenario_Gap_Checkpoint_Security</p>
+<p>Scenario_Gap_Domination</p>
+<p>Scenario_Gap_Firefight</p>
+<p>Scenario_Gap_Frontline</p>
+<p>Scenario_Gap_Outpost</p>
+<p>Scenario_Gap_Push_Insurgents</p>
+<p>Scenario_Gap_Push_Security</p>
+<p>Scenario_Gap_Survival</p>
+<p>Scenario_Gap_Defusal</p>
+<p>Scenario_Gap_Firefight_West</p>
+<p>Scenario_Gap_Domination_West</p>
+<p>Scenario_Gap_TDM</p>
+<p><strong>LastLight</strong></p>
+<p>Scenario_LastLight_Push_Insurgents</p>
+<p>Scenario_LastLight_Push_Security</p>
+<p>Scenario_LastLight_Checkpoint_Insurgents</p>
+<p>Scenario_LastLight_Checkpoint_Security</p>
+<p>Scenario_LastLight_Domination</p>
+<p>Scenario_LastLight_Ambush</p>
+<p>Scenario_LastLight_Firefight</p>
+<p>Scenario_LastLight_Survival</p>
+<p>Scenario_LastLight_Frontline</p>
+<p>Scenario_LastLight_Outpost</p>
+<p>Scenario_LastLight_Defusal</p>
+<p>Scenario_LastLight_Team_Deathmatch</p>
+<p><strong>Hideout (Town)</strong></p>
+<p>Scenario_Hideout_Ambush</p>
+<p>Scenario_Hideout_Checkpoint_Insurgents</p>
+<p>Scenario_Hideout_Checkpoint_Security</p>
+<p>Scenario_Hideout_Domination</p>
+<p>Scenario_Hideout_Firefight_East</p>
+<p>Scenario_Hideout_Firefight_West</p>
+<p>Scenario_Hideout_Frontline</p>
+<p>Scenario_Hideout_Push_Insurgents</p>
+<p>Scenario_Hideout_Push_Security</p>
+<p>Scenario_Hideout_Skirmish</p>
+<p>Scenario_Hideout_Survival</p>
+<p>Scenario_Hideout_Team_Deathmatch</p>
+<p>Scenario_Hideout_Outpost</p>
+<p>Scenario_Hideout_Ambush_East</p>
+<p>Scenario_Hideout_Defusal</p>
+<p><strong>Hillside (Sinjar)</strong></p>
+<p>Scenario_Hillside_Ambush</p>
+<p>Scenario_Hillside_Checkpoint_Insurgents</p>
+<p>Scenario_Hillside_Checkpoint_Security</p>
+<p>Scenario_Hillside_Domination</p>
+<p>Scenario_Hillside_Firefight_East</p>
+<p>Scenario_Hillside_Firefight_West</p>
+<p>Scenario_Hillside_Frontline</p>
+<p>Scenario_Hillside_Outpost</p>
+<p>Scenario_Hillside_Push_Insurgents</p>
+<p>Scenario_Hillside_Push_Security</p>
+<p>Scenario_Hillside_Skirmish</p>
+<p>Scenario_Hillside_Survival</p>
+<p>Scenario_Hillside_Team_Deathmatch</p>
+<p><strong>Ministry</strong></p>
+<p>Scenario_Ministry_Ambush</p>
+<p>Scenario_Ministry_Checkpoint_Insurgents</p>
+<p>Scenario_Ministry_Checkpoint_Security</p>
+<p>Scenario_Ministry_Domination</p>
+<p>Scenario_Ministry_Firefight_A</p>
+<p>Scenario_Ministry_Skirmish</p>
+<p>Scenario_Ministry_Team_Deathmatch</p>
+<p>Scenario_Ministry_Outpost</p>
+<p>Scenario_Ministry_Survival</p>
+<p>Scenario_Ministry_Defusal</p>
+<p><strong>Outskirts (Compound)</strong></p>
+<p>Scenario_Outskirts_Checkpoint_Insurgents</p>
+<p>Scenario_Outskirts_Checkpoint_Security</p>
+<p>Scenario_Outskirts_Firefight_East</p>
+<p>Scenario_Outskirts_Firefight_West</p>
+<p>Scenario_Outskirts_Frontline</p>
+<p>Scenario_Outskirts_Push_Insurgents</p>
+<p>Scenario_Outskirts_Push_Security</p>
+<p>Scenario_Outskirts_Skirmish</p>
+<p>Scenario_Outskirts_Team_Deathmatch</p>
+<p>Scenario_Outskirts_Survival</p>
+<p>Scenario_Outskirts_Defusal</p>
+<p>Scenario_Outskirts_Domination</p>
+<p>Scenario_Outskirts_Outpost</p>
+<p>Scenario_Outskirts_Ambush</p>
+<p>Scenario_Outskirts_Ambush_East</p>
+<p><strong>Precinct</strong></p>
+<p>Scenario_Precinct_Ambush</p>
+<p>Scenario_Precinct_Checkpoint_Insurgents</p>
+<p>Scenario_Precinct_Checkpoint_Security</p>
+<p>Scenario_Precinct_Firefight_East</p>
+<p>Scenario_Precinct_Firefight_West</p>
+<p>Scenario_Precinct_Frontline</p>
+<p>Scenario_Precinct_Push_Insurgents</p>
+<p>Scenario_Precinct_Push_Security</p>
+<p>Scenario_Precinct_Skirmish</p>
+<p>Scenario_Precinct_Team_Deathmatch</p>
+<p>Scenario_Precinct_Survival</p>
+<p>Scenario_Precinct_Defusal</p>
+<p>Scenario_Precinct_Domination_West</p>
+<p>Scenario_Precinct_Domination_Eas</p>
+<p>Scenario_Precinct_Outpost</p>
+<p>Scenario_Precinct_Ambush_East</p>
+<p>Scenario_Precinct_FFA</p>
+<p><strong>Refinery (Oilfield)</strong></p>
+<p>Scenario_Refinery_Ambush</p>
+<p>Scenario_Refinery_Checkpoint_Insurgents</p>
+<p>Scenario_Refinery_Checkpoint_Security</p>
+<p>Scenario_Refinery_Firefight_West</p>
+<p>Scenario_Refinery_Frontline</p>
+<p>Scenario_Refinery_Push_Insurgents</p>
+<p>Scenario_Refinery_Push_Security</p>
+<p>Scenario_Refinery_Skirmish</p>
+<p>Scenario_Refinery_Team_Deathmatch</p>
+<p>Scenario_Refinery_Survival</p>
+<p>Scenario_Refinery_Defusal</p>
+<p>Scenario_Refinery_Domination</p>
+<p>Scenario_Refinery_Outpost</p>
+<p><strong>Summit (Mountain)</strong></p>
+<p>Scenario_Summit_Ambush_West</p>
+<p>Scenario_Summit_Checkpoint_Insurgents</p>
+<p>Scenario_Summit_Checkpoint_Security</p>
+<p>Scenario_Summit_Firefight_East</p>
+<p>Scenario_Summit_Firefight_West</p>
+<p>Scenario_Summit_Frontline</p>
+<p>Scenario_Summit_Push_Insurgents</p>
+<p>Scenario_Summit_Push_Security</p>
+<p>Scenario_Summit_Skirmish</p>
+<p>Scenario_Summit_Team_Deathmatch</p>
+<p>Scenario_Summit_Survival</p>
+<p>Scenario_Summit_Domination</p>
+<p>Scenario_Outskirts_Outpost</p>
+<p>Scenario_Outskirts_Ambush</p>
+<p>Scenario_Outskirts_Ambush_East</p>
+<p><strong>Power Plant (PowerPlant)</strong></p>
+<p>Scenario_Powerplant_Ambush</p>
+<p>Scenario_PowerPlant_Checkpoint_Insurgents</p>
+<p>Scenario_PowerPlant_Checkpoint_Security</p>
+<p>Scenario_PowerPlant_Domination</p>
+<p>Scenario_PowerPlant_Firefight_East</p>
+<p>Scenario_PowerPlant_Firefight_West</p>
+<p>Scenario_PowerPlant_Push_Insurgents</p>
+<p>Scenario_PowerPlant_Push_Security</p>
+<p>Scenario_PowerPlant_Survival</p>
+<p>Scenario_PowerPlant_Frontline</p>
+<p>Scenario_PowerPlant_Outpost</p>
+<p>Scenario_PowerPlant_Domination</p>
+<p>Scenario_PowerPlant_FFA</p>
+<p><strong>Tell</strong></p>
+<p>Scenario_Tell_Ambush_West</p>
+<p>Scenario_Tell_Checkpoint_Insurgents</p>
+<p>Scenario_Tell_Checkpoint_Security</p>
+<p>Scenario_Tell_Domination_East</p>
+<p>Scenario_Tell_Firefight_East</p>
+<p>Scenario_Tell_Firefight_West</p>
+<p>Scenario_Tell_Outpost</p>
+<p>Scenario_Tell_Push_Insurgents</p>
+<p>Scenario_Tell_Push_Security</p>
+<p>Scenario_Tell_Survival</p>
+<p>Scenario_Tell_Frontline</p>
+<p>Scenario_Tell_Ambush_East</p>
+<p>Scenario_Tell_Defusal</p>
+<p>Scenario_Tell_FFA</p>
+<p><strong>Tideway (Buhriz)</strong></p>
+<p>Scenario_Tideway_Checkpoint_Insurgents</p>
+<p>Scenario_Tideway_Checkpoint_Security</p>
+<p>Scenario_Tideway_Domination</p>
+<p>Scenario_Tideway_Firefight_West</p>
+<p>Scenario_Tideway_Frontline</p>
+<p>Scenario_Tideway_Push_Insurgents</p>
+<p>Scenario_Tideway_Push_Security</p>
+<p>Scenario_Tideway_Survival</p>
+<p>Scenario_Tideway_Outpost</p>
+<p>Scenario_Tideway_Ambush</p>
+<p>Scenario_Tideway_Defusal</p>
+<p><strong>Prison</strong></p>
+<p>Scenario_Prison_Checkpoint_Insurgents</p>
+<p>Scenario_Prison_Checkpoint_Security</p>
+<p>Scenario_Prison_Domination</p>
+<p>Scenario_Prison_Firefight</p>
+<p>Scenario_Prison_Ambush</p>
+<p>Scenario_Prison_Survival</p>
+<p>Scenario_Prison_Push_Insurgents</p>
+<p>Scenario_Prison_Push_Security</p>
+<p>Scenario_Prison_Defusal</p>
+<p>Scenario_Prison_TDM</p>
+<p>Scenario_Prison_FFA</p>
+<p><strong>Trainyard</strong></p>
+<p>Scenario_Trainyard_Checkpoint_Insurgents</p>
+<p>Scenario_Trainyard_Checkpoint_Security</p>
+<p>Scenario_Trainyard_Push_Insurgents</p>
+<p>Scenario_Trainyard_Push_Security</p>
+<p>Scenario_Trainyard_Firefight_West</p>
+<p>Scenario_Trainyard_Domination_West</p>
+<p>Scenario_Trainyard_Frontline</p>
+<p>Scenario_Trainyard_Ambush_East</p>
+<p>Scenario_Trainyard_Defusal_West</p>
+<p>Scenario_Trainyard_Survival</p>
+<p>Scenario_Trainyard_Outpost</p>
+<p>Scenario_Trainyard_Firefight_East</p>
+<p>Scenario_Trainyard_Domination_East</p>
+<p>Scenario_Trainyard_Defusal_East</p>
+<p>Scenario_Trainyard_Ambush_West</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>不能单独食用，有需要请移步</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

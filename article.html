@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>文章 · 吾之野望</title>
+<meta name="description" content="游戏评测、攻略、考据、脑洞与总结。" />
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <span class="kicker">Article · 文章</span>
+    <h1>文章</h1>
+    <p class="lede">评测、攻略、考据、脑洞与总结。</p>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="搜索标题 / 简介…" autocomplete="off" />
+    <div id="cat-chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <span class="small muted" id="count-hint" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="post-grid" id="articles"></div>
+  <div class="empty" id="empty" hidden>没有匹配的文章。</div>
+
+</main>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/data/articles-data.js" defer></script>
+<script src="assets/js/articles.js" defer></script>
+</body>
+</html>

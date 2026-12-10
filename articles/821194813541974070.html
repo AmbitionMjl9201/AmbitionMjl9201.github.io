@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模拟游戏《装机模拟器》入坑指南 · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>模拟游戏《装机模拟器》入坑指南</h1>
+      <div class="meta"><span>2023-07-22</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/821194813541974070" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>7月20日 - 7月24日（PT）是Steam模拟游戏节。</p>
+<p>身为模拟游戏的《装机模拟器》，又双叒叕打折了。</p>
+<p>所以就借此机会安利一下。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/8cb9f4cb172253732e79298e3881d708c96641ad.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>游戏 装机模拟器</p>
+<p>这篇投稿分为购买、诊断、运行游戏及跑分、超频、装机、分体水冷（定制水冷）六部分。</p>
+<p>无论是已经购买的玩家，还是准备购买的玩家，都可以通过这篇投稿来了解《装机模拟器》。</p>
+<p>不过，由于此投稿内容很杂且较为浅显，依然建议参考Steam装机模拟器社区的指南。</p>
+<p>另外，也希望《装机模拟器2》早日登录Steam。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/ef0088c2c8753971d966f0a6f0391b5aed475f10.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>游戏 装机模拟器2</p>
+<h2>一.购买</h2>
+<p><strong>游戏本体</strong>定价偏高，但限时原价，请尽量在打折期间购买。</p>
+<p><strong>电竞扩展DLC</strong>价格较高，且内容不尽人意。</p>
+<p>你以为的电竞：为战队装机，兼顾玩家、赞助商和战队经理，管理战队的科技预算，解决比赛上发生的故障。</p>
+<p>实际上的电竞：杀毒，换壁纸，安装和测试游戏，清洁桌子和进饮料的机箱，预算较少且固定。</p>
+<p>游戏部分成就需要此DLC，如果不是为了全成就，不建议购买。</p>
+<p><strong>各种工作间DLC</strong>对游戏内容没有影响，仅更改工作间外观，可以根据爱好购买。</p>
+<p>购买后，可在职业或自由装机模式下使用工作间，并且可以在多个可用的工作间之间切换。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/50cb166e3da225c5c0b7e4b0c2b7febdfefeb148.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>ESC菜单 更换工作间</p>
+<p><strong>超频版DLC</strong>对游戏玩法没有影响。感兴趣的可以购买。</p>
+<p>购买后，游戏内NZXT H700和H500两种机箱会被增加共四种外观，并且安装目录下的OST文件夹下会增加10首歌。</p>
+<p><strong>Soundtrack DLC</strong>是可下载原声音轨，另外还包括三个电竞DLC的全新音轨，感兴趣的可以购买。</p>
+<p><strong>Good Company 机箱DLC</strong>会为NZXT H700i机箱增加一种外观，免费，建议下载。</p>
+<p>另外，游戏内有一个免费的IT扩展包。</p>
+<p><strong>IT扩展包</strong>在本体的基础上增加了一些新内容，如平板电脑，桌面摆设，硬件盲盒等内容。</p>
+<p>不同于本体专注硬件部分，IT扩展包的内容是由软件部分和硬件部分组成，游戏体验与本体有很大不同。</p>
+<p>建议体验本体后再进行游玩。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>二.诊断</h2>
+<p><strong>诊断</strong>是游戏中的一类任务，目标是通过电子邮件中的描述和实际测试的结果来解决电脑无法正常运行的问题。</p>
+<p>个人汇总了一部分诊断结果，如下：</p>
+<ul><li>通电后没有任何反应（无法开机）：电源或主板问题</li><li>通电后屏幕无法点亮：显卡问题</li><li>错误提示未找到中央处理器：CPU问题</li><li>错误提示无内存：内存问题</li><li>错误提示无启动设备：硬盘问题，更换硬盘后还需要插入U盘重装系统</li><li>多显卡情况下提示uDisplay.drv：显卡温度过高，增加机箱风扇或更换气流更大的机箱风扇</li><li>自己组装电脑、多显卡、超频等情况提示the system encountered an uncorrectable hardware error：电源功率不够，降频降电压或升级电源</li></ul>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/a6722c8c29a9875730e8a3b974098cdb392d70d7.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>蓝屏</p>
+<ul><li>蓝屏提示CLOCK_WATCHDOG_TIMEOUT：跑分等情况下出现，基本为散热问题，如CPU没有涂硅脂、散热器未接通电源、散热器故障。</li></ul>
+<p>其他蓝屏提示请参考超频部分。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>三.运行游戏及跑分</h2>
+<p>运行游戏是游戏中的一类任务，要求能够运行或流畅运行某款游戏。</p>
+<p>通常会给较高的预算并需要自己购买包括机箱在内的全部设备，也有需要对电脑进行升级的情况。</p>
+<p>建议在商店中选择工具和软件，购买“会运行吗？”软件并安装，对照任务要求来完成。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/74081963d06422facb315258db506c7bb4895efc.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>软件 会运行吗？</p>
+<p>跑分同样是游戏中的一类任务，需要达到目标分数并能稳定运行。</p>
+<p>这是游戏中较难的一类任务，且需要消耗大量时间，多工作台后可以跑分时进行其他任务。</p>
+<p>另外，游戏中只有一个跑分软件《3DMark》。</p>
+<p>之前我的软件推荐简单的介绍了一下它，感兴趣的可以阅读。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/8e0055605a9117b7a91195b96e4eccf1b969e795.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>跑分软件 3DMark</p>
+<p>跑分任务也包括自己组装和升级电脑两种情况。</p>
+<p>自行组装碍于篇幅没法展开，可以参考游戏中“部件排名”软件，多跑分几次就会有所了解。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/e266dbd1e50b89c8c3cfc93af6fb5d5f689e831c.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>软件 部件排名</p>
+<p>升级电脑的情况建议先对原电脑进行跑分，看看CPU和GPU究竟是哪个拖了后腿，然后更换较差的硬件。</p>
+<p>此外，如果预算少，建议更换内存，增加内存的频率，也能小幅度提高分数。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>四.超频</h2>
+<p>超频会将一个硬件提高到高于厂方所定的速度运行，以此来获得性能提升。</p>
+<p>主要通过在BIOS中修改频率或使用软件进行超频。</p>
+<p>游戏中的CPU和内存超频需要进入BIOS，显卡超频则需要软件“显卡（GPU）协调器”。</p>
+<p>需要注意的是，和现实中一样，<strong>并不是所有硬件都支持超频</strong>。</p>
+<p><strong>主板</strong>依据不同的芯片组被分为不同的型号。</p>
+<p>Intel的X（如X299）和Z型号主板支持超频，B和H型号主板不支持超频。</p>
+<p>AMD的X（如X470）、TRX、B型号主板支持超频，A型号主板不支持。</p>
+<p><strong>CPU</strong>也可以用类似的方法查看。</p>
+<p>Intel的CPU，后缀如果为K、KF、KS、X、XE则支持超频，如i7-7700K和i7-7740X支持超频。</p>
+<p>AMD的CPU基本都可以超频。</p>
+<p>此外，如果你想<strong>超频CPU，需要主板和CPU都支持超频</strong>。</p>
+<p>以超频Intel i7-8700K为例，你需要搭配Z390的主板。</p>
+<p><strong>内存超频</strong>只需要主板能够超频即可。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/ef58cabec173abd435abc374ed61359e28bb731e.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>游戏中的BIOS</p>
+<p>超频时，需要先关闭内存认证标准（调整CPU也会自动关闭）。</p>
+<p><strong>CPU超频</strong>需要增加基础频率和电压，建议由小到大，搭配比率来不断调整测试，电压过高会直接烧坏CPU。</p>
+<p>蓝屏提示CLOCK_WATCHDOG_TIMEOUT意味着CPU过热，更换更好的CPU散热器或者降低电压来解决。</p>
+<p>蓝屏提示a clock interrupt was not received on a secondary processor within the allocated time interval代表CPU当前电压不够，降低超频水平或增加电压解决。</p>
+<p><strong>内存超频</strong>与CPU超频类似，不过缺少了比率选项，超频方法也相似。</p>
+<p>蓝屏提示PRN_LIST_CORRUPT，表明内存当前电压不够，需要降低超频水平或增加电压。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/8d657493549f355ef0d87634691e3519eb8d8c29.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>显卡超频软件 显卡协调器</p>
+<p>游戏中的<strong>显卡几乎全部支持超频</strong>。</p>
+<p>由于显卡的拥有电压保护，所以超频很难损坏，表现在游戏中就是电压可以无脑拉到120%。</p>
+<p>拉满电压后，尝试拉高其它两项并调试即可。</p>
+<p>蓝屏提示attempt to reset the display driver and recover from timeout failed表示显卡当前电压不足，需要降低超频水平或增加电压。</p>
+<p>另外，游戏GPU协调器中的内存频率是显存频率。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/85975073ce681ed8e74b46e5600ac7e8c57c3a16.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>压力测试软件 OCCT</p>
+<p>在设置完成后，需要<strong>使用“OCCT”软件进行压力测试</strong>。</p>
+<p>一般选择自动类型并点击ON开始即可。</p>
+<p>自动测试如没有异常，基本代表压力测试通过，以及这次超频成功。</p>
+<p>自动测试的蓝屏现象可以查看此投稿中的诊断和超频部分。</p>
+<p>另外，如果OCCT的自动测试通过，而3DMark则不行，就需要切换测试类型到无限并进一步调试。</p>
+<p>最后，跑分如果差一点分而预算不足，也可以通过超频来提高跑分。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>五.装机</h2>
+<p>装机部分往往会混合其它任务，如装一台能够流程运行《绝地求生》的电脑。</p>
+<p>不过，仅是装机也有几点需要注意。</p>
+<p>首先，<strong>中央处理器和主板的接口</strong>必须一致，Intel和AMD的接口也有所不同。</p>
+<p>例如i5-9600K需要搭配同样拥有LGA 1151接口的主板，而不能放入LGA 2066接口的主板中，但LGA 2066接口主板可以放入i9-10940X。</p>
+<p>AMD同理，线程系列者和锐龙并不能放入同一类接口的主板中。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/62cc6e22c6d072673fe3715388b19bbe0274e5a1.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>商店 主板 注意接口和多显卡</p>
+<p><strong>内存</strong>则与现实中有所不同。</p>
+<p>现实中的内存是木桶效应的，而游戏中不同内存频率的内存条无法安装到同一主板上。</p>
+<p>另外就是，和现实中相同的是，大小不同的内存也无法安装到同一主板上上，如16G 2400兆赫的内存和8G 2400兆赫的内存并不兼容。</p>
+<p>现实中的内存目前主要分为DDR5和DDR4，而游戏中仅有DDR4，因此不需要考虑主板兼容内存的问题。</p>
+<p><strong>显卡</strong>需要注意SLI或CROSSFIRE的多显卡技术。</p>
+<p>有些任务可能会要求多显卡（跑分也可以用多显卡提高分数），也要搭配支持多显卡的主板。</p>
+<p><strong>硬盘</strong>在游戏中被分为机械硬盘，固态硬盘和M.2三部分，实际上M.2是固态硬盘的一种。</p>
+<p>机械硬盘最便宜容量也最大，固定硬盘次之，M.2最贵。</p>
+<p>安装硬盘时，M.2需要装在主板上，其它两个则需要硬盘槽位。</p>
+<p><strong>电源</strong>在游戏中也会导致很多问题产生。</p>
+<p>建议参考商店中CPU和显卡的功率进行购买，尽量超出所需功率，不能少于所需功率。</p>
+<p><strong>机箱</strong>需要注意的是支持的主板类型，以及电源、显卡的长度和CPU风扇最大高度，以免无法装下。</p>
+<p>此外，也可以根据最大散热排风扇来购买机箱风扇或水冷。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/4cd0af6247fbce32c8145d0f1d5a0d0db667e5e9.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>商店 机箱 注意参数</p>
+<p><strong>机箱风扇</strong>购买时主要参考气流大小、自身大小和机箱的最大散热排风扇。</p>
+<p>价格高的机箱通常会自带风扇，无需额外购买。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>六.分体水冷（定制水冷）</h2>
+<p>分体水冷是游戏中后期的内容。</p>
+<p>与AIO水冷（一体水冷）不同的是，需要水箱、水冷头、水管等部分，较为复杂。</p>
+<p>此外，与AIO水冷在普通商店就可以购买不同，分体水冷部件需要在“定制水冷商店”中购买。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/024e478ffcc3b9c92e6b6d7d2ce4ece4ee71366c.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>定制水冷商店</p>
+<p>分体水冷的组装需要<strong>形成一个能够运行的水冷环路</strong>。</p>
+<p>以仅为CPU和机箱增加分体水冷为例，详情如下：</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/a52be61db5368abeceecd4c916e6a683c9b8be8e.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>分体水冷 演示</p>
+<p>那么如果需要水冷显卡呢？同理。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/897b7f7290096e53922b1b06427b7690f0cc9678.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>分体水冷带显卡 演示</p>
+<p>总结来说，分体水冷的路线是，<strong>水箱→散热排→CPU水冷头→水冷显卡→水箱</strong>，如此以来不断循环。</p>
+<p>安装完成后选择水冷液并点击水箱，等待水冷液充满水冷部件和水管后即可开机使用。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>结语</h2>
+<p>感觉写的乱七八糟的（悲），没办法，模拟游戏节马上就要过了。</p>
+<p>看到大家居然不能低价玩到装机模拟器，我有点急。</p>
+<p>总之，<strong>欢迎入坑《装机模拟器》！</strong></p>
+<p>最后，如果有问题、意见和建议可以在评论区提出，感谢阅读！</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/5de813850685f2c10713a3ec5b010992afac2227.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>我的全成就</p>
+<p>
+</p>
+<p>ps：纪念一下我的全成就。</p>
+<p>（但是真的好肝啊，可恶）</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

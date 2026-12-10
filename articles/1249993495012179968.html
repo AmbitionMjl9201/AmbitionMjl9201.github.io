@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>【孤岛惊魂3血龙】解决无法连接服务器/连接虚空服务器问题（十六进制编辑器） · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>【孤岛惊魂3血龙】解决无法连接服务器/连接虚空服务器问题（十六进制编辑器）</h1>
+      <div class="meta"><span>2026-09-20</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/1249993495012179968" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>最近孤岛惊魂6一折，买了黄金版和年度版的玩家会发现，孤岛惊魂3血龙也出现在了自己的库中。</p>
+<p>血龙是2013年发售的游戏，育碧也已经在24年1月25日关闭了游戏的服务器，这就产生一个问题：无法连接。</p>
+<blockquote>
+  <p>From 25 January 2024: Online features will no longer be available for this product.</p>
+  <span class="src">——育碧官方通知</span>
+</blockquote>
+<p>育碧没有移除游戏内进行连接的功能，这导致每次进入游戏和每次打开菜单都会连接一段时间，之后连接失败，非常影响游戏体验。</p>
+<p>本文就是为了解决这个问题，我个人通过以下的方法解决了问题，因此分享出来。</p>
+<p>不过，我是Steam版，如果是Uplay版，很可能不适用。</p>
+<hr>
+<h2><strong>进入游戏后的连接问题</strong></h2>
+<p>这个非常好解决。</p>
+<p>首先，进入Steam，点击左上方的“库”，进入自己的库。</p>
+<p>然后，对左侧列表中的孤岛惊魂3血龙（Far Cry® 3 Blood Dragon）右键，点击“属性”并打开。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/cdff3a19bf85a255da5177aeb63ca5ba233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>最后，如上图所示，打开“通用”一栏，在启动选项中输入“-offline”即可。</p>
+<hr>
+<h2><strong>打开游戏内菜单的连接问题</strong></h2>
+<h3><strong>1.下载十六进制编辑器HxD</strong></h3>
+<p>稍微有些麻烦，需要用到第三方工具十六进制编辑器，这个有很多，我这里只写我自己用的HxD。</p>
+<p>HxD官网下载地址：<a href="https://mh-nexus.de/en/hxd/" target="_blank" rel="noopener">https://mh-nexus.de/en/hxd/</a></p>
+<p>这是一个免费的软件，体量小，比较方便，如果你自己有十六进制编辑器，也可以用自己的。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/d35bd76727b8707324709abc31376b40233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>如果无法进入网站，可能需要科学上网。</p>
+<p>进入后，向下滚动，点击“Download page”，选择相应的语言下载即可。</p>
+<h3><strong>2.修改相应文件</strong></h3>
+<p>需要修改的文件有两个，“FC3.dll”和“FC3_d3d11.dll”。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/574bc5cace9528b1f827a6419db08610233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>一般情况下，路径为：Steam\steamapps\common\Far Cry 3 Blood Dragon\bin</p>
+<p>如果找不到，可以在库中右键游戏→属性→已安装文件→浏览。</p>
+<p>之后，在HxD中分别打开这两个文件。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/6d42eec6509a34c4a5c3a85a119d7ec3233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><strong>具体步骤</strong>如下：</p>
+<ol><li>在HxD中打开文件后，搜索（Ctrl+F），选择“字节序列”，输入“FF 89 43 0C 85 C0 74 30 83 EC”</li><li>将匹配的内容中的“74”改为“EB”（只改这一处匹配里的 74，不要全局替换）</li><li>再次打开搜索，仍然是“字节序列”，输入“8B 53 0C 85 D2 74 30 33 C9”</li><li>找到后，将这段匹配中的“74”改为“EB”</li><li>保存并关闭</li></ol>
+<p>将以上步骤对“FC3.dll”和“FC3_d3d11.dll”这两个文件都操作一遍即可。</p>
+<h3><strong>3.省流助手</strong></h3>
+<p>用十六进制编辑器打开Steam\steamapps\common\Far Cry 3 Blood Dragon\bin里的FC3.dll和FC3_d3d11.dll</p>
+<p>把两个文件中FF 89 43 0C 85 C0 74 30 83 EC和8B 53 0C 85 D2 74 30 33 C9里的74都改成EB，保存。</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>解决小蓝熊（Easy Anti-Cheat/EAC）反作弊启动错误和ahflt.sys文件丢失问题 · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>解决小蓝熊（Easy Anti-Cheat/EAC）反作弊启动错误和ahflt.sys文件丢失问题</h1>
+      <div class="meta"><span>2026-02-01</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/1164374799428878341" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>前几天，我和往常一样打开《极速骑行5》，打算更新一下我的攻略，结果小蓝熊加载完成后，竟然提示启动错误，还只给出了退出按钮。</p>
+<p>不过，好在我已经不是第一次遇到这种问题了，我轻车熟路，五分钟就解决了问题。</p>
+<p>我突然想到我第一次遇到这个问题，在尝试解决的时候，搜索结果翻来覆去都是加速器广告和验证完整性、关闭杀软这种没用的教程，几乎没有真正有效的解决方法。</p>
+<p>所以，我决定把<strong>我亲自验证过的、快速且高效的解决方法</strong>分享出来，帮助遇到同样困难的大家。</p>
+<p>（这里叠个甲，我的系统是Win11，我只遇到过ahflt.sys文件的错误，如果是其它错误，<strong>我的方法不一定适用</strong>）</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/2f46cf1c8c397409ea2fdc037099ae7c233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑小蓝熊（EAC）</em></p>
+<p>我这里简单介绍一下小蓝熊，如果你没听说过小蓝熊，或是你玩的游戏不使用小蓝熊，那么本文可能与你无关，可以节省阅读的时间了。</p>
+<p><strong>小蓝熊</strong>，官方名称是<strong>Easy Anti-Cheat (EAC)</strong>，是《Apex英雄》、《艾尔登法环》、《糖豆人》、《堡垒之夜》、《腐蚀》等众多PC游戏使用的<strong>反作弊系统</strong>，并且，它还是Epic在线服务的一部分。</p>
+<p>如图所示，因为它的图标是蓝色的熊头，得名小蓝熊。</p>
+<hr>
+<p>回到正题，接下来是我的解决方法。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/a86f90dcc1a24ff4e5bb529b97ef357d233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑N卡更新显卡驱动</em></p>
+<h2><strong>一.更新/重装显卡驱动</strong></h2>
+<p>虽然不太清楚具体原理，但是我玩NBA2K出现启动错误后，就通过此方法解决了问题。</p>
+<p>这一方法并不是特别复杂，<strong>N卡</strong>用户可以在NV官网下载GeForce（网址：<a href="https://www.nvidia.cn/geforce/drivers/" target="_blank" rel="noopener">www.nvidia.cn/geforce/drivers/</a>），然后打开程序中的驱动程序页，按下更新，按操作提示完成即可更新。</p>
+<p><strong>A卡</strong>用户也可以在AMD官网下载相应的驱动程序（<a href="https://www.amd.com/zh-cn/support/download/drivers.html" target="_blank" rel="noopener">www.amd.com/zh-cn/support/download/drivers.html</a>），从而更新显卡驱动。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/1e4268e140545ca1abfe86bbe4b7d0a2233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑极速骑行5启动错误</em></p>
+<h2><strong>二.手动修复/替换文件</strong></h2>
+<p>在更新显卡驱动后，我发现这会导致游戏需要重新构建着色器，于是我找到了第二种方法。</p>
+<p>既然文件中已有小蓝熊反作弊了，为什么还会找不到文件呢？原因很简单，因为小蓝熊升级之后还按之前的版本号来查找文件，这么一想，思路就有了。</p>
+<p>第一步，你需要将你的错误提示保存下来，如上图所示。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/f4f8f8ba96d0797fae8aa4e0b5cb3e52233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑查看隐藏文件</em></p>
+<p>第二步，如上图，在C盘查找相应的文件，WindowsApps是隐藏文件，你需要<strong>显示隐藏文件</strong>。</p>
+<p>第三步，你可能无法进入WindowsApps文件夹，你需要右键文件夹→属性→“安全”选项卡→右下方的“高级”。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/12819453aca39cca88087941319f9bd8233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑更改所有者</em></p>
+<p>第四步，如上图，在高级安全设置中<strong>更改所有者</strong>，这会打开“选择用户或组”页面，之后，在框中输入你的用户名（似乎不能是部分，而要是全部），检查并确定，之后即可进入WindowsApps文件夹。</p>
+<p>接下来就很简单了，按之前的错误提示找到文件夹，<strong>复制粘贴一个出来，重命名</strong>，修改名中的版本号为提示中的版本号。（如我的是将“Microsoft.MicrosoftPCManager_3.20.2.0_x64__8wekyb3d8bbwe”修改为“Microsoft.MicrosoftPCManager_3.19.1.0_x64__8wekyb3d8bbwe”，只需要修改版本号的内容）</p>
+<p>最后，建议在<strong>所有者的设置完成后恢复原样</strong>，不然可能会遇到一些问题。</p>
+<figure data-original="http://i0.hdslb.com/bfs/new_dyn/04b3f703fb3fb7e9cc1e7e9580452f49233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><em>↑小蓝熊修复程序（NBA2K25为例）</em></p>
+<h2><strong>三.小蓝熊修复程序</strong></h2>
+<p>如上图所示，小蓝熊本身自带修复程序，位置就在<strong>游戏目录的“EasyAntiCheat”文件夹</strong>。</p>
+<p>（如果你不知道游戏在哪，Steam用户可以在库里右键游戏→属性→已安装文件→浏览）</p>
+<p>打开后，打开“EasyAntiCheat_EOS_Setup.exe”文件（如果无法打开，试试管理员模式），按操作提示完成即可。</p>
+<hr>
+<h2><strong>四.其它方法</strong></h2>
+<p>接下来是其它方法，不确定是否可行，如果上述都不行，也可以尝试使用。</p>
+<p>一是<strong>更新/重装系统</strong>，原因在于Microsoft.MicrosoftPCManager某种意义上来说是系统文件，对系统可以使用的方法对它也可以。</p>
+<p>二是<strong>验证完整性</strong>，同样是在库里右键游戏→属性→已安装文件，然后点击“验证游戏文件完整性”。</p>
+<p>三是其它没用的教程提到的，<strong>禁用杀毒软件/添加排除项（安全项）</strong>，或是<strong>更换加速器</strong>。</p>
+<hr>
+<p>以上就是本文的全部内容了，希望这些方法能帮你顺利解决问题。</p>
+<p>它们都是我亲自尝试后得出的，但由于软硬件环境的差异，不能覆盖所有情况，不算是通用的，也<strong>不能保证解决问题</strong>。</p>
+<p>如果你遇到的是其它问题，我很可能无法一一解答，还请见谅。</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

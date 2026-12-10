@@ -1,0 +1,36 @@
+【music-data.js 使用说明】
+
+音乐列表写在 assets/data/music-data.js 的 window.MUSIC 数组里。
+每首歌是一个 { ... }，多首之间用英文逗号分隔。
+
+当前内容（单首）：
+window.MUSIC = [
+  { title: "Innocence", artist: "塞壬唱片-MSR", src: "assets/music/Innocence.mp3" }
+];
+
+=== 多首示例 1（紧凑写法）===
+window.MUSIC = [
+  { title: "第一首", artist: "歌手A", src: "assets/music/1.mp3" },
+  { title: "第二首", artist: "歌手B", src: "assets/music/2.mp3" },
+  { title: "第三首", artist: "", src: "assets/music/3.mp3" }
+];
+
+=== 多首示例 2（换行写法）===
+window.MUSIC = [
+  {
+    title: "第一首",
+    artist: "歌手A",
+    src: "assets/music/1.mp3"
+  },
+  {
+    title: "第二首",
+    artist: "歌手B",
+    src: "assets/music/2.mp3"
+  }
+];
+
+字段说明：
+- src    必填。音频相对路径，写 assets/music/文件名.mp3 即可（全站已自动补前缀）。
+- title  歌名，显示在播放器上。
+- artist 歌手，可留空 "" 或直接删掉这一行。
+- 文件名建议英文/数字，避免空格和中文。

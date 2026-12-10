@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>【叛乱：沙漠风暴】保姆级搭建服务器开服指南（Windows，Linux） · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>【叛乱：沙漠风暴】保姆级搭建服务器开服指南（Windows，Linux）</h1>
+      <div class="meta"><span>2024-08-02</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/960886417223843848" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>如标题，希望通过更简单、更快捷的方式建立服务器。</p>
+<p>包括Windows系统和Linux系统。</p>
+<p><strong>目录</strong>如下：</p>
+<ul><li>前言</li><li>一.安装（Visual C++，SteamCMD，Dedicated Server）</li><li>二.启动 / 运行（.bat文件及.sh文件）</li><li>三.配置文件（Game.ini）</li><li>四.管理员（远程权限，命令）</li><li>五.统计数据（GameStats，GSLT）</li><li>结语</li></ul>
+<p>另外，因无法插入表格，表格以图片代替，图片来自我的Steam指南。</p>
+<hr>
+<p><strong>前言</strong></p>
+<p>一.为什么要建立服务器？</p>
+<p>为了更低的延迟，也方便进一步自定义游戏</p>
+<p>二.服务器应建在哪里？</p>
+<ol><li>正在使用的电脑（可能产生问题）</li><li>闲置的电脑</li><li>租用或购买的服务器</li></ol>
+<p>三.服主准备需要什么？</p>
+<ul><li>一台电脑</li><li>一个公网IP（iPv4）</li><li>较好的动手能力和思考能力</li></ul>
+<p><strong>参考：</strong></p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/64b3400d92c5fbaf94d493474916b9b1233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<hr>
+<p><strong>一.安装（Visual C++，SteamCMD，Dedicated Server）</strong></p>
+<p><strong>准备工作</strong></p>
+<p>请先确保已在服务器上安装了必需的先决条件。</p>
+<p><strong>Windows</strong></p>
+<ul><li>Visual C++ 2015 Redistributable：<a href="https://www.microsoft.com/en-us/download/details.aspx?id=53587" target="_blank" rel="noopener">https://www.microsoft.com/en-us/download/details.aspx?id=53587</a></li><li>VIsual C++ 2017 Redistributable：<a href="https://aka.ms/vs/15/release/vc_redist.x64.exe" target="_blank" rel="noopener">https://aka.ms/vs/15/release/vc_redist.x64.exe</a></li></ul>
+<hr>
+<p><strong>方案一：SteamCMD</strong></p>
+<p>与Steam上发布的其他游戏一样，《叛乱：沙漠风暴》的服务器文件通过名为SteamCMD的命令行工具发布。</p>
+<p>这个无图形界面的Steam客户端允许你安装和更新服务器文件，并且无需拥有游戏。</p>
+<p><strong>下载</strong></p>
+<p>Windows：<a href="https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip" target="_blank" rel="noopener">https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip</a></p>
+<p>Linux：<a href="https://developer.valvesoftware.com/wiki/SteamCMD#Linux" target="_blank" rel="noopener">https://developer.valvesoftware.com/wiki/SteamCMD#Linux</a></p>
+<p>
+</p>
+<p>对于<strong>基本服务器设置</strong>，请按照以下说明操作：</p>
+<ol><li>打开SteamCMD并等待其更新。这可能需要几分钟</li><li>输入login anonymous，这将让你匿名登录，允许你下载大多数游戏服务器</li><li>输入force_install_dir [服务器路径]（示例：force_install_dir D:\sandstorm）</li><li>输入app_update 581330，这将安装和验证《叛乱：沙漠风暴》专用服务器</li><li>收到表明应用程序已完全安装的消息后，请输入quit并点击Enter</li></ol>
+<p>你现在可以在Steamapps文件夹中找到你的专用服务器，完整路径应该如下：SteamCMD\steamapps\common</p>
+<p>你可以创建此文件夹的快捷方式，以方便将来访问。</p>
+<hr>
+<p><strong>方案二：Dedicated Server</strong></p>
+<p>可以替代SteamCMD使用，但需要拥有游戏。</p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/dbce657c11ee25532871fa877a15963e233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>如图所示。</p>
+<p>简而言之，在Steam库中勾选“工具”选项，</p>
+<p>随后，安装工具“Insurgency: Sandstorm Dedicated Server”。</p>
+<hr>
+<p><strong>二.启动 / 运行（.bat文件及.sh文件）</strong></p>
+<p>安装SteamCMD后，你需要创建一个脚本来启动具有所需选项和设置的服务器。</p>
+<p>在Windows上，这是一个批处理文件；在Linux上，这是一个shell脚本。</p>
+<p>
+</p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/4f2564b88574b78fb8916981894b79cb233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>示例图（以Windows的Dedicated Server为例）</p>
+<p><strong>Windows：</strong></p>
+<p>1.在服务器根目录中新建[文件名].txt文件</p>
+<p>2.打开该文件，输入</p>
+<blockquote>InsurgencyServer.exe Gap?Scenario_Gap_Checkpoint_Security?MaxPlayers=28 -Port=27102 -QueryPort=27131 -log -hostname=&quot;My Server&quot;</blockquote>
+<p>3.将文件重命名为[文件名].bat并确认</p>
+<p>（需要开启显示扩展名，否则无法直接更改扩展名）</p>
+<p>
+</p>
+<p><strong>Linux：</strong></p>
+<p>1.运行cd .steam/steamapps/common/sandstorm_server以导航至服务器目录</p>
+<p>2.运行touth [文件名].sh并按下Enter</p>
+<p>（Linux中，若a.txt不存在，touth a.txt将会新建一个a.txt空白文件）</p>
+<p>因此，touth [文件名].sh将能新建具有指定名称的文件，你需要使用操作系统的特定命令行编辑此文件才能启动服务器</p>
+<p>3.编辑文件，输入</p>
+<blockquote>Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping Gap?Scenario_Gap_Checkpoint_Security?MaxPlayers=28 -Port=27102 -QueryPort=27131 -log -hostname=&quot;My Server&quot;</blockquote>
+<hr>
+<p><strong>小结：</strong></p>
+<p>在本例中，服务器将在Gap地图及Checkpoint（Security）模式上启动，端口为27102，最多可容纳28名玩家。</p>
+<p>
+</p>
+<p>因此，在本例中</p>
+<ul><li><strong>Gap?Scenario_Gap_Checkpoint_Security</strong>表示在Gap地图中的Checkpoint_Security模式</li><li><strong>?MaxPlayers=28</strong>表示服务器最高人数为28，在PVE服务器里这个只用来限制玩家人数，而不限制bot数量</li><li><strong>-Port=27102</strong>代表游戏连接用端口（udp）为27102</li><li><strong>-QueryPort=27131</strong>代表Steam服务器队列端口为27131</li><li><strong>-log</strong>代表允许日志窗口</li><li><strong>-hostname=”My Server”</strong>代表服务器名称被设置为“My Server”</li></ul>
+<p>这些参数都是可以修改的，例子如下：</p>
+<ul><li>切换为Farmhouse的Push_Insurgents模式，请将“Gap?Scenario_Gap_Checkpoint_Security”修改为“Farmhouse?Scenario_Farmhouse_Push_Insurgents”</li><li>缩小服务器最大人数至8人，请将“?MaxPlayers=28”更改为“?MaxPlayers=8”</li></ul>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/11e05f5ff2fa74eb4edc26bc32aa34aa233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<ul><li>修改服务器名称为“服务器测试”，需要将-hostname=”My Server”更改为-hostname=”服务器测试”，并保存为ANSI编码的文件（若为英文，无需更改编码）</li></ul>
+<p>
+</p>
+<p>如果地图或场景名称中存在错别字，服务器将默认为Farmhouse。</p>
+<p>如果发生这种情况，请验证你在命令行中拼写的所有内容是否正确。</p>
+<p>ps.更多地图参数详见</p>
+<p>
+</p>
+<p>创建完此文件后即可运行服务器（Windows可双击.bat文件）</p>
+<p>如果服务器创建于当前电脑，打开游戏后进入社区服务器，选择连接IP，输入<em><strong>127.0.0.1:27102</strong></em>即可进入服务器（27102为默认端口）</p>
+<p>其它人需要输入服主的<em><strong>局域网/公网IP:端口</strong></em>连接服务器。</p>
+<p>（如果无法正常运行，请<strong>修改防火墙设置</strong>）</p>
+<hr>
+<p><strong>三.配置文件（Game.ini） 编辑</strong></p>
+<p>大多数服务器配置都是通过.ini文件和启动参数执行的。</p>
+<p>这些文件可以使用Notepad++, Sublime Text, 和VS Code等任何编辑器进行编辑。</p>
+<p>
+</p>
+<p>配置文件可以在以下目录中找到（相对于服务器的安装目录）：</p>
+<p><strong>Windows：</strong>Insurgency\Saved\Config\WindowsServer</p>
+<p><strong>Linux：</strong>Insurgency/Saved/Config/LinuxServer</p>
+<p>
+</p>
+<p>如果该目录尚不存在，则需要手动创建一个。</p>
+<p>你还需要创建新的.ini文件。</p>
+<p><strong>Windows：</strong></p>
+<ol><li>在Insurgency\Saved\Config的Config目录内创建一个名为WindowsServer的新文件夹</li><li>在WindowsServer文件夹中新建.txt文件，将文件命名为Engine.ini并按下Enter</li><li>再次新建.txt文件，将文件命名为Game.ini并按下Enter</li></ol>
+<p><strong>Linux：</strong></p>
+<ol><li>输入mkdir -p Insurgency/Saved/Config/LinuxServer。如果缺少该目录，这将创建一个新的LinuxServer目录</li><li>输入cd Insurgency/Saved/Config/LinuxServer以导航到新创建的Linuxserver目录</li><li>输入touch Engine.ini并按下Enter</li><li>输入touch Game.ini并按下Enter</li></ol>
+<p>
+
+配置文件内需要输入的内容详见
+</p>
+<hr>
+<p><strong>四.管理员（远程权限，命令） </strong></p>
+<p><strong>管理员列表</strong></p>
+<p>游戏内置管理菜单，提供Ban人、更改关卡等基本功能。</p>
+<p>要添加管理员，你需要知道他们的64位Steam ID（又名steamID64），你可以通过查看账户明细或其它方式来找到steamID64。</p>
+<p>
+</p>
+<p>然后，你需要在服务器目录Insurgency/Config/Server中创建一个名为Admins.txt的文件。</p>
+<p><strong>Windows：</strong></p>
+<ol><li>在服务器根目录中的Insurgency文件夹内创建一个名为Config的新文件夹</li><li>在新创建的Config文件夹内创建一个名为WindowsServer的新文件夹，你的路径现在应该像这样：Insurgency/Config/WindowsServer</li><li>在WindowsServer文件夹中创建名为Admins.txt的新文本文档</li></ol>
+<p><strong>Linux：</strong></p>
+<ol><li>运行mkdir -p Insurgency/Config/LinuxServer，如果缺少该目录，这将创建一个新的目录</li><li>运行cd Insurgency/Config/LinuxServer导航到新创建的服务器目录</li><li>运行touch Admins.txt</li></ol>
+<p>对于想要添加的每个管理员，你需要将他们的steamID64放在Admins.txt文件内的新行中，例如：</p>
+<blockquote>1234567890987654321（示例，请更换为需要设定管理员的玩家的steamID64）</blockquote>
+<blockquote>1234567890987654321（管理员2，换行写）</blockquote>
+<p>
+</p>
+<p>你可以为你想添加的任何数量的管理员，添加新管理员需要重新启动服务器，以便在游戏中应用任何更改。</p>
+<p>当具有管理员权限的玩家连接到服务器时，他们将能够打开绑定到小键盘“-”（减号）按钮的管理菜单，并可以在按键绑定菜单中重新绑定按键。</p>
+<hr>
+<p><strong>远程访问（Rcon）</strong></p>
+<p>启用Rcon能为不需要加入服务器的管理员提供对服务器的远程访问。</p>
+<p>可以通过修改Game.ini文件或通过服务器的命令行启用Rcon。</p>
+<p>
+</p>
+<p>要通过命令行启用需要提供以下参数：</p>
+<blockquote>-Rcon -RconPassword=password -RconListenPort=27015</blockquote>
+<p>
+</p>
+<p>通过Game.ini，可以添加：</p>
+<pre><code>[Rcon]
+bEnabled=True
+Password=password
+ListenPort=27015</code></pre>
+<p>还可以使用以下附加配置：</p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/7eead10c62d68c75674fd7be6006d917233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/863d2f4c325d7af84b94ca51aa7480b6233399930.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><strong>命令</strong></p>
+<p>你可以随时通过在控制台中输入help来获取命令列表，这将显示所有可用命令的摘要、用途以及命令功能的说明。</p>
+<p>下表为可用的命令，必要参数显示为“&lt;”和“&gt;”，而可选参数用“[”和“]”括起来。</p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/ca6969bec0d729e4f13374e8f6f946c8233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>默认情况下，任何未知命令都将作为控制台命令执行。</p>
+<hr>
+<p><strong>五.统计数据（GameStats，GSLT）</strong></p>
+<p><strong>GameStats</strong></p>
+<p>任何《叛乱：沙漠风暴》社区服务器都能支持统计数据。</p>
+<p>在服务器上启用统计数据还可以使玩家在服务器上玩游戏时获得经验，但要求必须使用Steam GSLT，并且不能设置服务器密码。</p>
+<p>1.访问GameStats Token Generator并通过个人资料进行身份验证</p>
+<p><a href="https://gamestats.sandstorm.game/" target="_blank" rel="noopener">https://gamestats.sandstorm.game/</a></p>
+<p>2.点击“Generate Token”来获取GameStats令牌</p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/1e26572d01735f19f9076b9c72f21b04233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>令牌看起来像这样：</p>
+<p>-GameStatsToken=1417264D1C6549CC95E10CA1E9BE8F09</p>
+<p>将生成的令牌添加到服务器启动参数中（之前建立的.bat或.sh文件），统计数据就会被启用。</p>
+<p>不要共享GameStats令牌，否则可能导致其被撤销，并被调查相关账户。</p>
+<hr>
+<p><strong>GSLT认证</strong></p>
+<p>为了让你的服务器通过统计服务器进行身份验证，你必须通过Steam GSLT验证你的服务器。</p>
+<p>GSLT可以从Steam的游戏服务器帐户管理页面获取。</p>
+<p><a href="https://steamcommunity.com/dev/managegameservers" target="_blank" rel="noopener">https://steamcommunity.com/dev/managegameservers</a></p>
+<figure data-original="https://i0.hdslb.com/bfs/new_dyn/f647273f24223b18592d4bc8267fecdb233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>如图，在基础游戏的App ID中填入《叛乱：沙漠风暴》的581320后，点击创建即可。</p>
+<p>创建后Steam会为你生成登陆令牌。</p>
+<p>要通过GSLT身份验证启动你的服务器，请将-GSLTToken=[登陆令牌]添加到服务器的命令行中。</p>
+<p>
+</p>
+<p><strong>可选：官方规则</strong></p>
+<p>《叛乱：沙漠风暴》附带一个被视为官方规则的规则集；这将锁定你可以在服务器上更改的选项，但可以使你的服务器显示在“官方规则”过滤器下。</p>
+<p>要使用此规则集，请将-ruleset=OfficialRules添加到服务器的命令行。</p>
+<hr>
+<p><strong>结语</strong></p>
+<p>通过使用服务器，我和朋友一起完成了不少成就，这证明此方法确实可行。</p>
+<p>但我并非专业人士，因此指南可能会出现很多错误，并且我无法解决相关问题。</p>
+<p>希望大家理解。</p>
+<p>感谢阅读。</p>
+<p>（请别忘记查看）</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

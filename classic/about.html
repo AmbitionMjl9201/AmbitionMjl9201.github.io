@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - 吾之野望のBlog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-pink: #FF69B4;
+            --secondary-pink: #FF1493;
+            --bg-color: #FFF5F9;
+            --card-bg: #FFE4E8;
+            --text-color: #2D2D2D;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-image: url('');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .home-sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            background: var(--card-bg);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 5px 0 15px rgba(255, 105, 180, 0.2);
+            overflow-y: auto;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary-pink);
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            display: block;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .sidebar-name {
+            color: var(--secondary-pink);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .sidebar-bio {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-links {
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        .sidebar-links a {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            margin: 0.3rem 0;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-links a.active {
+            border-left-color: var(--primary-pink);
+            background: rgba(255, 105, 180, 0.1);
+            font-weight: 500;
+        }
+
+        .sidebar-links a:hover {
+            background: rgba(255, 105, 180, 0.1);
+            transform: translateX(5px);
+        }
+
+        .sidebar-links svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.8rem;
+            fill: var(--primary-pink);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 0;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .sidebar-footer-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            transition: var(--transition);
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin: 0.3rem 0;
+        }
+
+        .home-container {
+            max-width: 900px;
+            padding: 1.5rem;
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            background: var(--bg-color);
+            padding: 2rem 3rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 16px;
+            border: 2px solid var(--primary-pink);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 rgba(255, 105, 180, 0.2);
+            transition: var(--transition);
+        }
+
+        .section-title {
+            color: var(--secondary-pink);
+            border-left: 4px solid var(--primary-pink);
+            padding-left: 1rem;
+            margin: 2rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 105, 180, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary-pink);
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .profile-title {
+            color: var(--secondary-pink);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .identity-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .identity-tag {
+            background: #FFF5F9;
+            border: 1px solid var(--primary-pink);
+            color: var(--secondary-pink);
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--primary-pink),
+                transparent
+            );
+            margin: 1.5rem 0;
+            opacity: 0.5;
+        }
+
+        .profile-section {
+            margin: 2rem 0;
+            line-height: 1.8;
+        }
+
+        .profile-section h4 {
+            color: var(--primary-pink);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            width: 45px;
+            height: 45px;
+            background: var(--primary-pink);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            transition: var(--transition);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                margin-left: 0;
+                display: block;
+            }
+            
+            .home-sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 60vh;
+                position: fixed;
+                bottom: 0;
+                transform: translateY(100%);
+                transition: transform 0.3s ease;
+                padding: 1rem;
+            }
+
+            .home-sidebar.active {
+                transform: translateY(0);
+            }
+            
+            .home-container {
+                padding: 1rem;
+                min-height: calc(100vh - 60px);
+                margin: 60px 0 0;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+ 
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+            }
+ 
+            .identity-tags {
+                justify-content: center;
+            }
+ 
+            .glass-card {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+ 
+            .back-to-top {
+                right: 1rem;
+                bottom: 1rem;
+                width: 40px;
+                height: 40px;
+                animation: none;
+            }
+
+            @supports (padding: max(0px)) {
+                body {
+                    padding-bottom: env(safe-area-inset-bottom);
+                }
+            }
+        }
+ 
+        @media (min-width: 769px) {
+            body {
+                display: flex;
+                padding-bottom: 0 !important;
+            }
+            
+            .home-sidebar {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="home-sidebar">
+        <div class="sidebar-header">
+            <img src="波奇酱3-1.jpg" alt="头像" class="avatar">
+            <h2 class="sidebar-name">吾之野望</h2>
+            <p class="sidebar-bio">畅游游戏世界，重塑数字生活</p>
+        </div>
+
+        <nav class="sidebar-links">
+            <a href="index.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                首页
+            </a>
+            <a href="about.html" class="active">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                关于
+            </a>
+            <a href="notes.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 5h16v2H4V5z"/>
+                </svg>
+                笔记
+            </a>
+            <a href="https://space.bilibili.com/233399930/upload/opus"
+                target="_blank" 
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+                文章
+            </a>
+            <a href="https://store.steampowered.com/curator/45339980/"
+                target="_blank" 
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                鉴赏
+            </a>
+            <a href="games.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 12c0-1.1.9-2 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2v6c0 1.1.9 2 2 2h8v-6H8v-2h8v2h2zm-6-8h2v4h-2V4zm-4 0h2v4h-2V4zm8 14h-8v-6h8v6z"/>
+                </svg>
+                游戏馆
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="https://github.com/AmbitionMjl9201" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.68-.22.68-.48 0-.24-.01-1.04-.01-2.04-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.53 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.68.92.68 1.85 0 1.34-.01 2.41-.01 2.74 0 .26.18.58.69.48A10 10 0 0 0 12 2z"/>
+                </svg>
+                GitHub
+            </a>
+            <a href="https://steamcommunity.com/id/AmbitionMjl9201/" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.7 8.34l-1.23 4.72L21 16.7l-4.75-.61L17.7 8.34m-7.4-.97L5.3 13.06l-4.1-1.68L8.66 6.7l2.64.66M19 2.01L7.85 5.56 3.12 1.24 19 2.01M1.92 15.01l2.84-2.82 1.43 1.43-2.84 2.82-1.43-1.43m18.73-1.43l-1.43-1.43 2.84-2.82 1.43 1.43-2.84 2.82M11 18.96l-6-2.25 1.33-3.64 6 2.25-1.33 3.64"/>
+                </svg>
+                Steam
+            </a>
+            <a href="https://space.bilibili.com/233399930" class="sidebar-footer-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                </svg>
+                bilibili
+            </a>
+        </div>
+    </aside>
+
+    <main class="home-container">
+        <h2 class="section-title">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            关于我
+        </h2>
+
+        <div class="glass-card">
+            <div class="profile-header">
+                <img src="波奇酱3-1.jpg" alt="头像" class="profile-avatar">
+                <div class="header-content">
+                    <h3 class="profile-title">吾之野望</h3>
+                    <div class="identity-tags">
+                        <div class="identity-tag">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="#FF1493"/>
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#FF69B4"/>
+                            </svg>
+                            编程初学者
+                        </div>
+                        <div class="identity-tag">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="#FF1493"/>
+                            </svg>
+                            游戏鉴赏家
+                        </div>
+                        <div class="identity-tag">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z" fill="#FF1493"/>
+                            </svg>
+                            内容创作者
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <section class="profile-section">
+                    <h4>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        理工男风格的文科女，正试图用理性与感性重构世界
+                    </h4>
+                    <p>不久前从某不知名文科专业毕业，现在是三和大神（？），总被误会是工科女或宅男，ID“吾之野望”取自《信长之野望》系列游戏，就像织田信长以岐阜为起点逐鹿天下，我也希望现在的我能创造属于自己的清洲城。</p>
+                </section>
+
+                <section class="profile-section">
+                    <h4>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        游戏爱好者
+                    </h4>
+                    <p>Steam库目前2500+款游戏，总时长突破12000小时。暂时算是全成就玩家，但更喜欢游戏文化——为此成立了Steam鉴赏家账号，为一些深受触动的游戏写下千字评测，偶尔还会写一些攻略，或用考据文还原游戏世界。</p>
+                </section>
+
+                <section class="profile-section">
+                    <h4>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/>
+                        </svg>
+                        跨界学习爱好者
+                    </h4>
+                    <p>为了给游戏角色设计周边，以及为了让二次元老婆来到现实，自学了Blender，同时也能3D打印出一些有趣的小东西；编程方面自学了Python，也略懂一些网页设计，这个网站就是我的作品之一。</p>
+                </section>
+
+                <section class="profile-section">
+                    <h4>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                        模型萌新
+                    </h4>
+                    <p>刚入坑拼装模型圈，目前作品比较少，但每个模型都承载着“从零到一”的感觉，希望自己可以这样坚持下去。</p>
+                </section>
+
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                    我与网站
+                </h2>
+                <h4 class="section-subtitle">用粉色编织的极客浪漫</h4>
+                <section class="profile-section">
+                    <p>这个网站的设计灵感来自我自学3D建模时的甜甜圈教学，希望能给人一种“甜点与代码的结合体”的感觉，网站所有页面均由我亲手调试（可能有很多错误），用最基础的HTML/CSS/JS实现了“能跑就行”。未来计划继续学习完善网页，毕竟，分享才是我游戏人生的最终目标。</p>
+                </section>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="scrollToTop()">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+            </svg>
+        </button>
+    </main>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        document.querySelector('.avatar').addEventListener('click', () => {
+            window.open('https://space.bilibili.com/233399930', '_blank');
+        });
+    </script>
+    <button class="mobile-toggle" onclick="document.querySelector('.home-sidebar').classList.toggle('active')" 
+            style="position: fixed; bottom: 1rem; left: 1rem; z-index: 1003;">
+        ☰ 菜单
+    </button>
+</body>
+</html>
+
+
+

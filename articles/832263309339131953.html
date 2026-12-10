@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>《辐射4》简中汉化及MOD基础脚本扩展工具F4SE安装使用保姆级教学 · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>《辐射4》简中汉化及MOD基础脚本扩展工具F4SE安装使用保姆级教学</h1>
+      <div class="meta"><span>2023-08-21</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/832263309339131953" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>2023.10.16更新：<strong>已发布《上古卷轴5天际重制版》相关内容</strong>，（点击粉色字体进入传送门）</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>《辐射4》作为一款2015年的游戏，即使是放在B社新作《星空》即将发布的现在，也依旧堪称神作。</p>
+<p>但毕竟是一款六七年前的老游戏，所以也存在一些老游戏无法避免的问题——没有简体中文、无法适配新系统和新硬件、交互界面较为繁琐……</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/d547018bbd579120a74fea74dc8c9a39a34f5170.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>游戏《辐射4》（Fallout 4）</p>
+<p>这些就是此专栏的<strong>主要内容，详情如下：</strong></p>
+<ul><li>将《辐射4》更新至最新版本1.10.163.0，并为其安装简体中文汉化</li><li>为《辐射4》提供众多MOD的运行基础，安装并使用脚本扩展工具F4SE</li><li>番外：MOD管理器MO2（Mod Organizer 2）的设置</li></ul>
+<p><strong>说明：</strong>此投稿中的所有网页链接，均需要将“。”改为“.”才可使用。</p>
+<p><strong>注意：</strong>请根据自己的偏好来选择，不建议全部安装。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>一.游戏版本查看及更新</h2>
+<p>首先，为什么需要更新版本？</p>
+<p>官方繁体中文已停止更新，导致游戏的繁体中文版本与其他语言版本不一致。</p>
+<p><strong>查看游戏版本</strong>请在Steam库的游戏列表中右击游戏《Fallout 4》，在弹出的菜单中选择“属性”。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/3b935fff8ff7fb842a9253b199595f6ec1e038e7.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>打开后，从左侧选择“已安装文件”，再点击右侧的“浏览”按钮。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/6487a8819e46a9f590d0e11ef35f57b9fca3da0f.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>此操作会打开游戏根目录。</p>
+<p>向下滚动，找到名为“Fallout4.exe”（未显示文件扩展名时，名称为“Fallout4”）的文件，对其右键并选择“属性”。</p>
+<p>在弹出的菜单中点击“详细信息”一栏，文件版本和产品版本即是游戏版本。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/bb6e7234e908a3febf40dfc6ca91013e720e7b4a.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>示例 英文 版本1.10.163.0</p>
+<p>可以看到，繁体中文的版本确实落后于的英文版本。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/7b1428050af0cfddce67a2f3b62f215fabe52fac.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>繁体中文 版本1.9.4.0</p>
+<p><strong>更新版本</strong>只需切换到其他语言，这里建议切换到英文。</p>
+<p>切换语言需要在Steam内切换，在Steam库的游戏列表中右击游戏《Fallout 4》，在弹出的菜单中选择“属性”。</p>
+<p>打开“语言”的下拉菜单，将其更改为英文。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/06a4659f2227582965859dbcb26be55b419c5108.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p><strong>说明：</strong>需要运行繁体中文的玩家，如果安装语言错误，也可在此更改游戏语言为繁体中文。</p>
+<p>更新约4G文件后，游戏语言及版本改变，游戏版本更新完成。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>二.简体中文ANK汉化补丁</h2>
+<p>更新完成后，语言不再是中文，游戏体验可能会变差，为此，需要再对英文的游戏进行汉化。</p>
+<p>在最新版本1.10.163.0（最新版本的学习版也可以使用）中唯一运行正常的补丁就是<strong>膝盖中箭组（ANK）汉化补丁。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/ccc685bfe20b505f69c1d786bc726c8ab6c02e36.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>3DM论坛中的ANK汉化补丁</p>
+<p><strong>资源在3DM论坛的辐射4专区。</strong></p>
+<p>网址为：<a href="https://bbs" target="_blank" rel="noopener">https://bbs</a>。3dmgame。com/thread-5005625-1-1。html<strong>（请将“。”全部更改为“.”，粘贴至浏览器网址栏）</strong></p>
+<p>如果不想查看论坛中的内容。</p>
+<p>下载链接：<a href="https://pan" target="_blank" rel="noopener">https://pan</a>。baidu。com/s/1e_qG28lA-S3Xs_8ByQav7w，神秘代码: udem</p>
+<p>仅需下载《辐射4》中文包。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/7d59f4c2cb6517d135288851f722eae8cd338e03.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>《辐射4》中文包</p>
+<p>无需解压压缩包“Fallout4Custom”，因为其它压缩包中包含该压缩包中的文件。</p>
+<p>其它压缩包分为完整对话、原始对话和高性能版。</p>
+<p><strong>完整对话</strong>修改了游戏的对话选项框，将其更改为《上古卷轴5》中的竖版并修改部分选项的描述，不再是原版轮盘和简要描述。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/63665ef2383ca5e039e7715f7c1d4e80971fe85c.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>ANK汉化补丁 完整对话 对话选项框修改</p>
+<p><strong>原始对话</strong>与完整对话相同，但不修改对话选项框。</p>
+<p><strong>高性能版</strong>与原始对话基本相同，只包含原版文本内容，因此使用MOD等可能会导致缺字，但其可以解决玩家电脑硬盘磁性能较低导致的闪退问题，<strong>建议安装。</strong></p>
+<p><strong>注意：</strong>三种汉化补丁只需要安装其中一种，不能同时安装。</p>
+<p>
+</p>
+<p><strong>安装方法：</strong></p>
+<ul><li>完整卸载其它已安装的汉化补丁（如没有安装则跳过此步）</li><li>将汉化包的压缩包解压缩至游戏根目录覆盖（查看游戏根目录的方法请查看“一.游戏版本查看及更新”）</li></ul>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/2963727f0514d851f81355acc440febae28fcfea.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>文档中的Fallout4Custom.ini 注意上方导航栏</p>
+<ul><li>将汉化包压缩包中的文件“Fallout4Custom.ini”解压缩至 “文档\My Games\Fallout4&quot;</li></ul>
+<p><strong>常见问题：</strong></p>
+<p>此条是对3DM论坛中的“《辐射4》ANK中文汉化包 汉化问题&amp;amp;错误翻译 报告帖”的搬运及补充。</p>
+<p>网址：<a href="https://bbs" target="_blank" rel="noopener">https://bbs</a>。3dmgame。com/thread-5070052-1-1。html</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/5e316bc878b67949e24a7df3f3a72f4246b25c9c.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>3DM论坛中的ANK汉化补丁 问题报告贴</p>
+<p><strong>1、汉化和贴图不生效</strong></p>
+<p>请详细查看安装方法，覆盖安装，切记不要遗漏文件“Fallout4Custom.ini”。</p>
+<p><strong>2、字库显示不全</strong></p>
+<p>可以去下载一些其他玩家提供的字体。</p>
+<p>ANK汉化包的字库只包含了常用字体，因为字体过大会容易引起游戏闪退（除非你有很好的固态硬盘）。</p>
+<p>同时，<strong>高性能版可以解决游戏闪退的问题</strong>，但不能解决字库显示不全的问题。</p>
+<p><strong>3、如何把完整版对话变回普通的默认版对话</strong></p>
+<p>①先删除目录中的2个文件。</p>
+<p>\Data\interface\dialoguemenu.swf</p>
+<p>\Data\interface\multiactivatemenu.swf</p>
+<p>②再下载普通版覆盖即可。</p>
+<p><strong>4、怎么有的地方是英文的？食物？地名？装备？什么的？</strong></p>
+<p>因为你装的MOD没有汉化。去排查你装了什么MOD，比如说没有翻译的非官方补丁，再去找该MOD是否有汉化版，再替代原来的英文原版。</p>
+<p>也可能是你之前玩的是英文版，由于有装备名称会保存在存档中这个机制。所以就会显示英文。你可以把装备丢到地上在捡起来就刷新名称了，也可以改造。但是部分传奇武器装备就没办法了。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<p>另外，解压出来还有一个名为“可选”的文件夹。</p>
+<p>该文件夹打开后是<strong>成就激活补丁，作用是运行MOD的同时也能解锁Steam游戏成就。</strong></p>
+<p>（只打汉化补丁不算安装MOD，依旧可以解锁成就）</p>
+<p>但此补丁需要安装“F4SE”才可以使用。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>三.MOD基础：脚本扩展工具F4SE</h2>
+<p>F4SE是一款脚本扩展工具，能够为许多MOD提供运行基础，本身不具有特别的功能。</p>
+<p>玩MOD的话建议安装，<strong>不玩MOD不建议安装。</strong></p>
+<p>首先是下载，官网网址是：<a href="http://f4se" target="_blank" rel="noopener">http://f4se</a>。silverlock。org/</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/90e3d858f1cc1f9166d9580ce0a8779cb51cc630.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>官网 补充说明 清晰度低请查看原图</p>
+<p><strong>下载</strong>请点击“Fallout 4 runtime 1.10.163 - build: 0.6.23 - 7z archive (readme, whatsnew)”右侧蓝色高亮显示的“7z archive”。</p>
+<p>查看历史版本并下载适用于其他版本的F4SE，请点击“For older releases, look in the archive.”右侧蓝色高亮显示的“archive”。</p>
+<p>下载完成后会得到一个压缩包，压缩包中有一份关于F4SE的说明，包含了安装方法。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/d86137d5f07300a8b0dd545051350b64fe6f16b3.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>txt文件 f4se_readme</p>
+<p>我将文件中的[ Installation ]部分进行了翻译并稍作修改，如下。</p>
+<p><strong>安装方法：</strong></p>
+<ul><li>将f4se_1_10_163.dll、f4se_loader.exe和f4se_steam_loader.dll复制到《辐射4》游戏根目录（这通常是Steam\SteamApps\Common\Fallout 4\，但如果您已安装到自定义的Steam库中，则需要自己找到此文件夹，可以参考“一.游戏版本查看及更新”）</li><li>将Data文件夹也复制到《辐射4》游戏根目录</li><li><strong>通过运行</strong>您放置在《辐射4》游戏根目录中的<strong>f4se_loader.exe启动游戏（每次启动游戏都需运行此文件，不通过Steam的开始游戏来启动）</strong></li></ul>
+<p>如果需要查找特定功能的相关信息，请查看文件f4se_Whatsnew.txt以了解更多详细信息。</p>
+<p>此外，安装完成后，可以将汉化包中名为“可选”的文件夹打开。</p>
+<p>将<strong>成就激活补丁解压缩至游戏根目录下的Data文件夹。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4aa545dccf7de8d4a93c2b2b8e3265ac0a26d216.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>番外：MOD管理器MO2（Mod Organizer 2）的设置</h2>
+<p><strong>MO2（Mod Organizer 2）是一个管理mod的工具。</strong></p>
+<p>MO2的特点在于不用将MOD放到游戏根目录，即使是MOD出错也可以轻松管理，而不再需要删除游戏并重新安装。</p>
+<p>安装方法与常规软件相同。</p>
+<p>安装完成后，先进行<strong>中文的设置。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/eb2836032497b394a97781479413f6f74c5764f0.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>MO2语言设置</p>
+<p>第一步，点击软件中的螺丝刀和扳手图标打开设置。</p>
+<p>第二步，打开“General”栏目中“Language”的下拉菜单，并选择“Chinese（Simplified）”。</p>
+<p>第三步，点击设置界面右下角的“OK”。</p>
+<p>语言的设置就结束了，但毕竟我们之前<strong>安装了F4SE，所以还需要再进行一些设置。</strong></p>
+<p><strong>此外，如果先安装F4SE，再安装MO2，MO2会直接添加F4SE的可执行文件f4se_loader.exe到其中，并将其名称改为F4SE，此时不需要手动设置）</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/034ab3fd674ebc2b206ad74b768283e5bc9954b6.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>通过MO2启动F4SE 第一步</p>
+<p>首先，点击启动按钮左侧写着游戏启动文件的方框，打开其下拉菜单，并点击“&lt;编辑...&gt;”。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/e73e48d11fe1d4a350c407f001e8242a3c95b6c0.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>通过MO2启动F4SE 第二、三步</p>
+<p>接着，更改可执行程序，将F4SE的f4se_loader.exe文件添加至新的可执行程序。</p>
+<p>最后，设置该程序的目录为f4se_loader.exe文件的地址。</p>
+<p>MO2管理器的初始设置就此完成。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>结语：</h2>
+<p>我本身是《上古卷轴5天际》玩家，虽然运行正版游戏也已经有200小时了，但从未想过升级游戏的版本并添加简体中文补丁，更不用说运行MOD了，这导致我的游戏体验不是很好。</p>
+<p>ps：关于游戏《上古卷轴5天际》，欢迎阅读我的和这两篇专栏。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/cdb69699b329ecee3f13112d490b9600e293c4f9.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>我的《上古卷轴5天际》</p>
+<p>这几天B社的新作《星空》马上就要发布了，因为等不住了所以决定先玩一下《辐射4》。</p>
+<p>结果<strong>辐射4的游戏版本和繁体中文的问题与《上古卷轴5天际》的一模一样。</strong></p>
+<p>所以，为了我这次的游戏体验，就决定折腾一下《辐射4》，并写出这篇投稿，<strong>希望能帮到大家，也非常欢迎大家在评论区进行补充。</strong></p>
+<p>因为本身不玩MOD，这些也都是8月20日一天之内做的，所以其实如果有这方面的问题想要问我，我大概率无法解答，还希望大家能理解。</p>
+<p>最后，祝大家游戏愉快。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<p><strong>已更新《上古卷轴5天际特别版》相关内容</strong>，请点击前往。</p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

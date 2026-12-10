@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D建模软件《Blender》资产库/3D资产浏览器操作指南 · 吾之野望</title>
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+</head>
+<body>
+<main class="wrap">
+  <article class="article">
+    <a class="crumb" href="../article.html">← 返回文章</a>
+    <div class="page-head" style="border:none;padding-bottom:0;">
+      <span class="kicker" style="margin-top:18px;">Article · 攻略</span>
+      <figure class="hero"><div class="art-svg" data-text="封面"></div></figure>
+      <h1>3D建模软件《Blender》资产库/3D资产浏览器操作指南</h1>
+      <div class="meta"><span>2023-09-23</span><span>攻略</span><span><a href="https://www.bilibili.com/opus/844465238667427847" target="_blank" rel="noopener">原文 ↗</a></span></div>
+    </div>
+<p>Blender在3.0版本时便加入了<strong>“资产库”（资产浏览器）功能</strong>，用于产生一种“存储、导入资产或使用资产”的技术。</p>
+<p>ps：如不了解Blender，请跳转至我的专栏</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/c3c1bcab7013c1eea90bb4e25fe2cf12233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>Steam中的《Blender》</p>
+<blockquote>Blender是一款免费的开源3D创作套件。免费供任何人使用，用于任何目的。</blockquote>
+<p>那么<strong>什么是资产</strong>呢？</p>
+<p>当使用者完成一些较为复杂且需要较多细节的3D工程后，为了节省后续制作时间，可以选择把这些3D工程作为“资产”保存，以便之后重复使用。</p>
+<p>简单来说，电线杆、垃圾桶、花草树木这类资产，使用者几乎会在任何地方用到它们，但如果使用者不想每次使用时都重新制作，那么他们就可以直接使用他们之前制作并保存的资产。</p>
+<p>因此，我们需要<strong>建立并管理资产库</strong>，用于使用、备份或者共享资源。</p>
+<p><strong>说明：作者并非专业人士，此专栏错漏百出，仅为抛砖引玉，如有问题，作者可能无法解决。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/495d53bc6e6c844edfc3cbb7c0cabe1c233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>Steam中的该艺术作品</p>
+<p><strong>专栏封面及头图来自作者最新的3D建模作品“Nintendo Switch”（已上传至Steam中Blender社区中心的艺术作品中），也是此专栏中的例子。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>如何在Blender中创建资产库？</h2>
+<p>资产库会在我们电脑中的一个或几个位置。</p>
+<p>因此，在使用资产库前，我们需要先对资产库进行设置，并为其指定目录。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/c2f5dba62a9ba5b662e039f987a074a3233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第一步 打开资产库设置</p>
+<p>首先，我们需要点击Blender菜单栏中的“编辑”，并在其下拉菜单中点击“偏好设置”。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/a17a287c3b166b978e91afff208cbf39233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第二步 建立资产库</p>
+<p>第二步，请点击左侧的“文件路径”一栏，并点击“资产库”栏目中的“+”来新建一个资产库。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/d609e7958eeecdc7ca3738207c3bca6e233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第三步 设置资产库</p>
+<p>第三步，新建资产库后，点击路径右侧的文件夹图标，为其设置路径。</p>
+<p>设置路径时，请尽量使用英文路径，避免BUG。</p>
+<p>目前已知与中文有关的BUG是，使用中文路径将导致流体无法被烘培，虽然我们尚不清楚资产库是否存在此类BUG，但我仍然建议<strong>尽量使用英文路径。</strong></p>
+<p>资产库名称默认会以文件夹名称进行命名，但双击名称时可对其进行重命名。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>如何为资产库导入资产？</h2>
+<p>资产库的建立就此完成，但它没有被使用。</p>
+<p>因此，我们需要学习如何为资产库导入资产。</p>
+<p>首先一个需要面对的问题就是，我们该如何在Blender中找到资产库？</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/d156dbac47241c9b4fd839f3d77714f9233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>更改任意视图为“资产浏览器”</p>
+<p>在Blender中，除了标题栏和活动工作区外，其它几乎均为视图，我们可以直接修改其中一个视图为“资产浏览器”。</p>
+<p>但如果我们不想改变原有界面布局，该如何新建一个窗口来使用资产？</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/7e73e7da1d6f2a4d233313c21b64c16d233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第一步 分割区域</p>
+<p>将鼠标移动至活动工作区与任意视图的边界，右击鼠标，会弹出“区域活动”窗口。</p>
+<p>点击“水平分割”或“垂直分割”后，再从活动工作区中选择一个位置，即可创建一个新的视图。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/1ea4fbc32dcb35973f12f6b70f999572233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第二步 更改视图</p>
+<p>打开新视图的视图菜单，点击任意自己想要使用的视图即可更改视图。</p>
+<p>选择“资产浏览器”会使视图更改为“资产浏览器”，接下来进一步进行操作。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/ce147c1c36bd254762c071a3a0dbf98c233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>打开自己的资产库</p>
+<p>点击资产库菜单中的“全部”来打开下拉菜单，选择自己刚刚新建的资产库，即可在Blender中打开自己的资产库。</p>
+<p>那么，我们该如何将一个物体放入资产库中呢？这就需要用到“标记为资产”功能了。</p>
+<p>因为资源浏览器进行了多次更新，因此<strong>可管理的资产的范围很大，它们包括物体、材质、HDRI、集合或浏览器支持的其他项。</strong></p>
+<p>首先我们<strong>以物体为例。</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/707913182ec9aa5a8ad80f5d665b21da233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>标记物体为资产</p>
+<p>在大纲视图中右击任意物体，并在右键菜单中点击“标记为资产”，即可将其放入资产库中。</p>
+<p>标记物体为资产时，如果物体由多个部分组成，被标记的只会是其中的一个部分，因此建议为该物体创建合集后标记合集。</p>
+<p>那么<strong>材质又该如何标记为资产？</strong></p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/ab77121e68d5deb6968731dafc3ab3cb233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>标记材质为资产</p>
+<p><strong>注意：</strong>方法不唯一，直接从“着色”菜单进行管理也是可行的。</p>
+<p>首先，我们需要点击材质菜单并打开它。</p>
+<p>接着，对其中的一个材质按下鼠标右键来打开右键菜单。</p>
+<p>最后，点击标记为资产即可。</p>
+<p>所有被标记的资产都会出现在资产库的“未分配”目录中，接下来，我们需要为这些资产分配目录。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>如何管理并使用资产库中的资产？</h2>
+<p>成功将资产放入资产库后，你接下来肯定想要在需要这些资产时能够直接使用它们。</p>
+<p>因此，我们需要将这些资产放入到方便寻找的位置，最简单的办法便是为其设置目录。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/e7de7cb5db467c8f47399451d47f699b233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第一步 为资产库设置目录</p>
+<p>首先，我们要选择需要设置目录的资产库。</p>
+<p>点击旁边的“+”或对任意目录右击来新建一个目录。</p>
+<p>双击目录可对其进行重命名。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/3431d8a3db09630f9fc94b1f3b515c25233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>第二步 拖动资产到目录中</p>
+<p>这里以材质为例。</p>
+<p>创建完目录后，点击未分配，便会发现之前标记为资产的材质。</p>
+<p>直接按住鼠标左键，将其拖动至想要放入的目录即可。</p>
+<p>资产库的管理就结束了，最后一步是使用。</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/watermark/47fd1bd8ad9cb01e3e93a7b2fe4d3915233399930.jpg"><div class="art-svg" data-text="图片"></div></figure>
+<p>使用资产 以材质为例</p>
+<p>使用时，可以直接从资产浏览器中将资产拖动至场景中。</p>
+<p>如果是材质、贴图这类，将其拖动到物体上，可直接为物体应用这种材质、贴图……</p>
+<figure data-original="http://i0.hdslb.com/bfs/article/4adb9255ada5b97061e610b682b8636764fe50ed.png"><div class="art-svg" data-text="图片"></div></figure>
+<h2>结语</h2>
+<p>作者本人仅使用了100小时的Blender，学习了些几何节点后，为了偷懒，便产生了建立资产库的想法。</p>
+<p>本来想直接学习他人<strong>如何管理并使用资产库</strong>，但这类教学非常匮乏。</p>
+<p>因此，决定自己写一篇专栏来帮助大家，同时解决一些本人并未解决的问题。</p>
+<p>一些问题：全部资产和自己的资产库为什么不互通？我该如何将他人的资产保存至我的资产库并使用它们？</p>
+<p>总之，匆匆忙忙地写了一篇，也没来得及检查以及继续扩展内容。</p>
+<p>如有问题或想进行补充，欢迎在评论区提出，<strong>感谢阅读！</strong></p>
+<p><strong>最后，与大家共勉。</strong></p>
+  </article>
+</main>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

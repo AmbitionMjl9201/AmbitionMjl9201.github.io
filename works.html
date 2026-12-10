@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>动态 · 吾之野望</title>
+<meta name="description" content="电脑、生活、模型与 Blender 的日常记录。" />
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <span class="kicker">Moments · 动态</span>
+    <h1>动态</h1>
+    <p class="lede">电脑、生活、模型与 Blender 的日常记录，按时间倒序。</p>
+  </div>
+
+  <div class="filters">
+    <div id="work-cats" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+
+  <div class="works" id="works-list"></div>
+  <div class="empty" id="empty" hidden>这个分类下还没有内容。</div>
+
+</main>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/data/works-data.js" defer></script>
+<script src="assets/js/works.js" defer></script>
+</body>
+</html>

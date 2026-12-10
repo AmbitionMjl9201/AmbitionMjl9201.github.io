@@ -1,303 +1,134 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>吾之野望のBlog</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        .announcement-banner {
-            background: rgba(255, 204, 222, 0.5);
-            border: 1px solid var(--primary-pink);
-            padding: 1rem;
-            border-radius: 12px;
-            display: flex;
-            gap: 0.8rem;
-            align-items: center;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(8px);
-            animation: slideIn 0.6s ease-out;
-        }
-
-        .article-preview {
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255, 105, 180, 0.2);
-            position: relative;
-            transition: transform 0.3s ease;
-        }
-
-        .article-preview:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .article-preview:hover {
-            transform: translateX(8px);
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.8rem;
-            flex-wrap: wrap;
-            color: var(--text-color);
-            font-size: 0.9rem;
-        }
-
-        .article-date {
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            padding: 0.3rem 0.8rem;
-            background: rgba(255, 105, 180, 0.1);
-            border-radius: 12px;
-            color: var(--secondary-pink);
-        }
-
-        .article-date svg {
-            width: 16px;
-            height: 16px;
-            fill: var(--secondary-pink);
-        }
-
-        .article-title {
-            color: var(--secondary-pink);
-            margin: 0.5rem 0 1rem 0;
-            font-size: 1.2rem;
-            line-height: 1.4;
-            display: inline-block;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .article-title::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, rgba(255,105,180,0) 0%, var(--primary-pink) 50%, rgba(255,105,180,0) 100%);
-        }
-
-        .article-excerpt {
-            color: var(--text-color);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 3;
-            overflow: hidden;
-        }
-
-        .read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.3rem 1rem;
-            background: var(--primary-pink);
-            color: white;
-            border-radius: 12px;
-            text-decoration: none;
-            transition: var(--transition);
-            margin-top: 0.8rem;
-            font-size: 0.9rem;
-            box-shadow: 4px 4px 0 rgba(255, 105, 180, 0.2);
-        }
-
-        .read-more:hover {
-            background: var(--secondary-pink);
-            transform: translateX(5px);
-            box-shadow: 6px 6px 0 rgba(255, 105, 180, 0.3);
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>首页 · 吾之野望</title>
+<meta name="description" content="吾之野望的个人站：白与绿，记录游戏、日记、文章与动态。" />
+<script>try{var t=localStorage.getItem('site:theme');if(t){document.documentElement.dataset.theme=t}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
 <body>
-    <aside class="home-sidebar">
-        <div class="sidebar-header">
-            <img src="波奇酱3-1.jpg" alt="头像" class="avatar">
-            <h2 class="sidebar-name">吾之野望</h2>
-            <p class="sidebar-bio">畅游游戏世界，重塑数字生活</p>
-        </div>
 
-        <nav class="sidebar-links">
-            <a href="index.html" class="active">
-                <svg viewBox="0 0 24 24">
-                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                </svg>
-                首页
-            </a>
-            <a href="about.html">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
-                关于
-            </a>
-            <a href="notes.html">
-                <svg viewBox="0 0 24 24">
-                    <path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 5h16v2H4V5z"/>
-                </svg>
-                笔记
-            </a>
-            <a href="https://space.bilibili.com/233399930/upload/opus"
-                target="_blank" 
-                rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24">
-                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-                </svg>
-                文章
-            </a>
-            <a href="https://store.steampowered.com/curator/45339980/"
-                target="_blank" 
-                rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                </svg>
-                鉴赏
-            </a>
-            <a href="games.html">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 12c0-1.1.9-2 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2v6c0 1.1.9 2 2 2h8v-6H8v-2h8v2h2zm-6-8h2v4h-2V4zm-4 0h2v4h-2V4zm8 14h-8v-6h8v6z"/>
-                </svg>
-                游戏馆
-            </a>
-        </nav>
+<main class="wrap">
 
-        <div class="sidebar-footer">
-            <a href="https://github.com/AmbitionMjl9201" class="sidebar-footer-link" target="_blank">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.68-.22.68-.48 0-.24-.01-1.04-.01-2.04-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.53 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.68.92.68 1.85 0 1.34-.01 2.41-.01 2.74 0 .26.18.58.69.48A10 10 0 0 0 12 2z"/>
-                </svg>
-                GitHub
-            </a>
-            <a href="https://steamcommunity.com/id/AmbitionMjl9201/" class="sidebar-footer-link" target="_blank">
-                <svg viewBox="0 0 24 24">
-                    <path d="M17.7 8.34l-1.23 4.72L21 16.7l-4.75-.61L17.7 8.34m-7.4-.97L5.3 13.06l-4.1-1.68L8.66 6.7l2.64.66M19 2.01L7.85 5.56 3.12 1.24 19 2.01M1.92 15.01l2.84-2.82 1.43 1.43-2.84 2.82-1.43-1.43m18.73-1.43l-1.43-1.43 2.84-2.82 1.43 1.43-2.84 2.82M11 18.96l-6-2.25 1.33-3.64 6 2.25-1.33 3.64"/>
-                </svg>
-                Steam
-            </a>
-            <a href="https://space.bilibili.com/233399930" class="sidebar-footer-link" target="_blank">
-                <svg viewBox="0 0 24 24">
-                    <path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-                </svg>
-                bilibili
-            </a>
-        </div>
-    </aside>
+  
+  <section class="hero" style="display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:36px;margin-top:0;">
+    <div>
+      <span class="kicker">4mb1t10nX · 吾之野望</span>
+      <h1 style="font-size:clamp(34px,5.4vw,58px);line-height:1.14;margin:16px 0 18px;letter-spacing:-0.015em;font-weight:780;">
+        畅游游戏世界<br />重塑<em style="font-style:normal;color:var(--accent);">数字生活</em>
+      </h1>
+      <p style="font-size:17px;color:var(--ink-2);max-width:46ch;margin:0 0 28px;">
+        记录，是我对抗时间的方式。
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="games.html">查看游戏数据</a>
+        <a class="btn" href="about.html">关于我</a>
+      </div>
+      <p class="small muted" style="margin-top:26px;">
+        约 300 条通关记录 · 记录约 7,000 小时 · 五年不中断
+      </p>
+    </div>
 
-    <main class="home-container">
-        <div class="glass-card">
-            <div class="announcement-banner">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF1493">
-                    <path d="M20 17.17L18.83 16H4V4h16v12.17zM15 9h2v2h-2V9zm-4 0h2v2h-2V9zm-4 0h2v2H7V9zm8 6h-2v2h2v-2zm-4 0h-2v2h2v-2zm-4 0H7v2h2v-2z"/>
-                </svg>
-                <span>没有做移动端，为确保最佳体验，建议使用电脑端访问qwq，欢迎反馈建议~</span>
-            </div>
-        </div>
+    
+    <svg viewBox="0 0 520 420" role="img" aria-label="生命监测主题装饰图" style="width:100%;height:auto;max-height:420px;">
+      <style>
+        .art-hex { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+        .art-core { fill: var(--accent); }
+        .art-ring { fill: none; stroke: var(--accent); stroke-width: 1; }
+        .art-wave { fill: none; stroke: var(--accent-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .art-dot { fill: var(--accent-bright); }
+        .art-leaf { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+        .art-txt { font-family: monospace; font-size: 12px; fill: var(--ink-3); }
+      </style>
+      <g class="art-hex" opacity="0.85">
+        <polygon points="260,60 320,95 320,165 260,200 200,165 200,95" />
+        <polygon points="260,140 300,163 300,210 260,233 220,210 220,163" opacity="0.6"/>
+        <polygon points="260,220 280,231 280,258 260,269 240,258 240,231" opacity="0.4"/>
+        <line x1="260" y1="60" x2="260" y2="200" opacity="0.4"/>
+        <line x1="200" y1="95" x2="320" y2="165" opacity="0.3"/>
+        <line x1="320" y1="95" x2="200" y2="165" opacity="0.3"/>
+      </g>
+      <circle class="art-core" cx="260" cy="130" r="8"/>
+      <circle class="art-ring" cx="260" cy="130" r="16" opacity="0.5">
+        <animate attributeName="r" values="14;22;14" dur="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0.1;0.55" dur="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <path class="art-wave" d="M40,300 L110,300 L120,300 L132,268 L146,322 L158,300 L200,300 L214,288 L226,300 L360,300 L372,276 L386,312 L398,300 L480,300"/>
+      <g class="art-dot">
+        <circle cx="110" cy="300" r="3"/><circle cx="360" cy="300" r="3"/><circle cx="480" cy="300" r="3"/>
+      </g>
+      <g class="art-leaf">
+        <path d="M420,80 C440,60 470,56 484,72 C472,88 444,92 420,80 Z"/>
+        <line x1="420" y1="80" x2="482" y2="74" opacity="0.5"/>
+      </g>
+      <text class="art-txt" x="260" y="380" text-anchor="middle">SUBJECT · 吾之野望 / 生命体征正常</text>
+    </svg>
+  </section>
 
-        <div class="glass-card">
-            <h3 class="section-title">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#FF1493">
-                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-4 12H8v-1h8v1zm0-3H8v-1h8v1zm0-3H8V8h8v1zm-4 6H8v-1h4v1z"/>
-                </svg>
-                最新内容
-            </h3>
+  
+  <section>
+    <div class="section-title">
+      <span class="no">INDEX</span>
+      <h2>站点目录</h2>
+    </div>
+    <div class="portal">
 
-            <article class="article-preview">
-                <div class="article-meta">
-                    <time class="article-date" datetime="2025-05-25">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-11H9v2h4v3h2V9h4V7h-6V4h-2v3z" fill="#FF1493"/>
-                        </svg>
-                        2025.12.27
-                    </time>
-                </div>
-                <h4 class="article-title">清教徒与自我约束</h4>
-                <p class="article-excerpt">我是一个老保，我可以确信。我看起来会是什么样呢？或许是……FtM？同性恋？假小子？爱好男性化的武装直升机？总而言之，似乎都和老保毫无关系，甚至像是对立面的存在。但我能肯定，我确实是老保，...</p>
-                <a href="notes/清教徒与自我约束.html" class="read-more">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z" fill="white"/>
-                    </svg>
-                    阅读全文
-                </a>
-            </article>
+      <a class="card" href="about.html">
+        <span class="idx">01</span>
+        <div class="kicker">Profile</div>
+        <h3>关于 / 个人页</h3>
+        <p>身份、技能、作品与联系方式。</p>
+        <span class="go">查看全部 →</span>
+      </a>
 
-            <article class="article-preview">
-                <div class="article-meta">
-                    <time class="article-date" datetime="2025-05-25">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-11H9v2h4v3h2V9h4V7h-6V4h-2v3z" fill="#FF1493"/>
-                        </svg>
-                        2025.10.29
-                    </time>
-                </div>
-                <h4 class="article-title">我是分享欲的囚徒</h4>
-                <p class="article-excerpt">最近我总是感到疲惫，但不是源于身体的那种劳累，而是更接近一种精神上的消耗。我想，这一切的根源，应该都是我汹涌又别扭的分享欲，其实更接近的说法是，我是个别扭的人...</p>
-                <a href="notes/我是分享欲的囚徒.html" class="read-more">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z" fill="white"/>
-                    </svg>
-                    阅读全文
-                </a>
-            </article>
+      <a class="card" href="diary.html">
+        <span class="idx">02</span>
+        <div class="kicker">Diary</div>
+        <h3>日记</h3>
+        <p>按时间轴排列的记录，带引用与图片效果。</p>
+        <span class="go">查看全部 →</span>
+      </a>
 
-            <article class="article-preview">
-                <div class="article-meta">
-                    <time class="article-date" datetime="2025-05-25">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-11H9v2h4v3h2V9h4V7h-6V4h-2v3z" fill="#FF1493"/>
-                        </svg>
-                        2025.07.10
-                    </time>
-                </div>
-                <h4 class="article-title">死亡、毁灭和三岛由纪夫</h4>
-                <p class="article-excerpt">我经常幻想死亡，但是这里是虚拟世界。现实生活已经全是刀了，虚拟世界就要吃糖，不过比起发糖的喜剧，我却更喜欢看悲剧。悲剧的美感大于喜剧，传达的情感更丰富，更深刻——悲剧把有价值的东西毁灭给人看...</p>
-                <a href="notes/死亡、毁灭和三岛由纪夫.html" class="read-more">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z" fill="white"/>
-                    </svg>
-                    阅读全文
-                </a>
-            </article>
+      <a class="card" href="article.html">
+        <span class="idx">03</span>
+        <div class="kicker">Article</div>
+        <h3>文章</h3>
+        <p>从我在别处的投稿搬回，统一排版模板。</p>
+        <span class="go">查看全部 →</span>
+      </a>
 
-        <button class="back-to-top" onclick="scrollToTop()">
-            <svg viewBox="0 0 24 24">
-                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
-            </svg>
-        </button>
-    </main>
+      <a class="card" href="works.html">
+        <span class="idx">04</span>
+        <div class="kicker">Moments</div>
+        <h3>动态</h3>
+        <p>电脑、生活、模型、Blender 的日常记录。</p>
+        <span class="go">查看全部 →</span>
+      </a>
 
-    <script>
-        function scrollToTop() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
+      <a class="card" href="games.html">
+        <span class="idx">05</span>
+        <div class="kicker">Game Log</div>
+        <h3>游戏馆</h3>
+        <p>约 300 条通关记录的数据可视化与封面墙。</p>
+        <span class="go">查看全部 →</span>
+      </a>
 
-        document.querySelector('.avatar').addEventListener('click', () => {
-            window.open('https://space.bilibili.com/233399930', '_blank');
-        });
-    </script>
-    <button class="mobile-toggle" onclick="document.querySelector('.home-sidebar').classList.toggle('active')">
-        ☰ 菜单
-    </button>
+      <a class="card" href="friends.html">
+        <span class="idx">06</span>
+        <div class="kicker">Links</div>
+        <h3>友链</h3>
+        <p>朋友们的网站，慢慢添加。</p>
+        <span class="go">查看全部 →</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
-
-
-
