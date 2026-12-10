@@ -561,3 +561,7 @@ footer .sep { opacity: 0.4; }
 .crumb:hover { color: var(--accent); border-color: var(--accent); }
 .article a.crumb { text-decoration: none; }
 .article .page-head { padding-top: 0; }
+
+.yhead { display: flex; align-items: center; gap: 16px; margin: 36px 0 14px; grid-column: 1 / -1; }
+.yhead .yr { font-family: var(--mono); font-weight: 700; font-size: 20px; color: var(--accent); }
+.yhead .line { flex: 1; height: 1px; background: var(--line-strong); }

@@ -46,7 +46,16 @@
 
     host.innerHTML = '';
     var frag = document.createDocumentFragment();
+    var lastYear = '';
     list.forEach(function (w) {
+      var year = String(w.date).slice(0, 4);
+      if (year !== lastYear) {
+        lastYear = year;
+        var h = document.createElement('div');
+        h.className = 'yhead';
+        h.innerHTML = '<span class="yr">' + esc(year) + '</span><span class="line"></span>';
+        frag.appendChild(h);
+      }
       var a = document.createElement('a');
       a.className = 'work';
       a.href = 'work.html?id=' + encodeURIComponent(w.id);

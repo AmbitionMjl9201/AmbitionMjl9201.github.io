@@ -4,7 +4,7 @@ window.WORKS = [
     id: "oc-pc",
     title: "超频电脑记录",
     category: "pc",
-    date: "2025-01-15",
+    date: "2023-08-20",
     desc: "这里写超频记录、配置和跑分说明。",
     images: [
       { src: "", ratio: "16-9", caption: "配置" },
@@ -16,7 +16,7 @@ window.WORKS = [
     id: "gunpla",
     title: "某台拼装模型",
     category: "model",
-    date: "2025-03-02",
+    date: "2024-03-02",
     desc: "这里写这件拼装模型的说明。",
     images: [
       { src: "", ratio: "16-9", caption: "整体" },
@@ -42,7 +42,7 @@ window.WORKS = [
     id: "print-part",
     title: "3D 打印件",
     category: "model",
-    date: "2025-06-10",
+    date: "2026-01-10",
     desc: "这里写 3D 打印件的说明。",
     images: [
       { src: "", ratio: "1-1", caption: "照片 1" },

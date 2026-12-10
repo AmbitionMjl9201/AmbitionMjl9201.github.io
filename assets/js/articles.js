@@ -61,7 +61,16 @@
     if (hint) hint.textContent = '显示 ' + list.length + ' / ' + items.length + ' 篇';
 
     var frag = document.createDocumentFragment();
+    var lastYear = '';
     list.forEach(function (a) {
+      var year = String(a.date).slice(0, 4);
+      if (year !== lastYear) {
+        lastYear = year;
+        var h = document.createElement('div');
+        h.className = 'yhead';
+        h.innerHTML = '<span class="yr">' + esc(year) + '</span><span class="line"></span>';
+        frag.appendChild(h);
+      }
       var el = document.createElement('a');
       el.className = 'post';
       el.href = a.href || 'article-template.html';
