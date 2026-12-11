@@ -72,7 +72,7 @@ python -m http.server
 
 - `modeling/`：动态渲染图，命名 `日期-名字`（如 `2022-07-12-hammer.png`）
 - `games/`：游戏封面，命名 `日期-平台-游戏名`（如 `2025-12-12-ns-metroid-dread.jpg`）
-- `articles/<分类>/`：文章配图，命名 `英文游戏名+序号`（如 `probably-stolen01.png`）；分类为 guide / walkthrough / lore / idea / review / summary
+- `articles/<分类>/`：文章配图，命名 `英文名+序号`（如 `probably-stolen01.png`）；分类为 guide / walkthrough / lore / idea / review / summary
 - `music/`：背景音乐，命名 `歌名.mp3`（如 `Innocence.mp3`）
 
 ## 已知限制
