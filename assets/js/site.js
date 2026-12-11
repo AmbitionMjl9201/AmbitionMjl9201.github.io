@@ -203,11 +203,44 @@
     DOC.head.appendChild(s);
   }
 
+  function setupCopyGuard() {
+    var art = DOC.querySelector('article.article');
+    if (!art) return;
+
+    var toast = el('div', 'copy-guard-toast', '禁止复制 · 内容已受保护');
+    DOC.body.appendChild(toast);
+
+    var timer = null;
+    function warn(e) {
+      e.preventDefault();
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+
+    ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
+      art.addEventListener(ev, warn);
+    });
+  }
+
+  function setupClickRipple() {
+    DOC.addEventListener('pointerdown', function (e) {
+      var r = DOC.createElement('span');
+      r.className = 'click-ripple';
+      r.style.left = e.clientX + 'px';
+      r.style.top = e.clientY + 'px';
+      DOC.body.appendChild(r);
+      setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 550);
+    });
+  }
+
   function init() {
     buildHeader();
     buildFooter();
     buildVersionSwitch();
     buildMusicPlayer();
+    setupCopyGuard();
+    setupClickRipple();
 
     
     if (window.matchMedia) {
