@@ -204,8 +204,8 @@
   }
 
   function setupCopyGuard() {
-    var art = DOC.querySelector('article.article');
-    if (!art) return;
+    var targets = DOC.querySelectorAll('article.article, .resume');
+    if (!targets.length) return;
 
     var toast = el('div', 'copy-guard-toast', '禁止复制 · 内容已受保护');
     DOC.body.appendChild(toast);
@@ -218,8 +218,11 @@
       timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
     }
 
-    ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
-      art.addEventListener(ev, warn);
+    var evs = ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'];
+    targets.forEach(function (t) {
+      evs.forEach(function (ev) {
+        t.addEventListener(ev, warn);
+      });
     });
   }
 
