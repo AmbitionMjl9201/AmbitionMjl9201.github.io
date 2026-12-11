@@ -2,7 +2,7 @@
 
 我的个人网站 —— 纯静态，零构建，托管在 GitHub Pages。
 
-🌐 **在线访问**：<https://ambitionmjl9201.github.io/>
+**在线访问**：<https://ambitionmjl9201.github.io/>
 
 ## 关于本站
 
