@@ -7,7 +7,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2022-07-12羊角锤.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2022-07-12-hammer.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -23,7 +23,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2022-07-14甜甜圈.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2022-07-14-doughnut.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -39,7 +39,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2022-07-15甜甜圈和红茶.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2022-07-15-doughnuts-black-tea.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -55,7 +55,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2022-07-31胁差.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2022-07-31-wakizashi.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -71,7 +71,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2023-09-18入耳式耳机_2.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2023-09-18-earphones.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -87,7 +87,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2023-09-20_Switch_2.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2023-09-20-nintendo-switch.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -103,12 +103,12 @@ window.WORKS = [
     "desc": "I made this because I was playing the game \"Remember Me\".",
     "images": [
       {
-        "src": "assets/images/建模/2023-09-26_勿忘我.jpg",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2023-09-26-remember-me.jpg",
         "ratio": "16-9",
         "caption": "图片"
       },
       {
-        "src": "assets/images/建模/2023-09-26_勿忘我动画.gif",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2023-09-26-remember-me.gif",
         "ratio": "16-9",
         "caption": "动图"
       }
@@ -124,7 +124,7 @@ window.WORKS = [
     "desc": "",
     "images": [
       {
-        "src": "assets/images/建模/2024-03-16三渲二练习_牛奶3.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2024-03-16-cel-shading-milk.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -140,7 +140,7 @@ window.WORKS = [
     "desc": "正好今天520，给老婆（电脑）简单做了一个，感谢她近半年的陪伴（？）",
     "images": [
       {
-        "src": "assets/images/建模/2024-05-20-520修改2.png",
+        "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/modeling/2024-05-20-love.png",
         "ratio": "16-9",
         "caption": ""
       }
