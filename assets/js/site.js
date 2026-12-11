@@ -204,7 +204,7 @@
   }
 
   function setupCopyGuard() {
-    var SEL = 'article.article, .resume, #work-detail';
+    var SEL = 'article.article, .resume, #work-detail, .work-post';
     var toast = el('div', 'copy-guard-toast', '禁止复制 · 内容已受保护');
     DOC.body.appendChild(toast);
 
