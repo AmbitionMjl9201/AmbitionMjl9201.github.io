@@ -4,7 +4,7 @@ window.ARTICLES = [
     "type": "article",
     "category": "guide",
     "date": "2026-10-30",
-    "cover": "articles/全成就/深空当铺/封面.png",
+    "cover": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/articles/guide/probably-stolen-cover.png",
     "excerpt": "",
     "href": "articles/1264953871134883843.html"
   },

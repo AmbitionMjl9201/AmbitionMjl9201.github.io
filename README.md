@@ -65,6 +65,16 @@ python -m http.server
 | 游戏 | 编辑 `assets/data/games-overrides.json`（手动覆盖）；批量数据在 `games.json` |
 | 音乐 | mp3 放进 `assets/music/`，在 `assets/data/music-data.js` 加一条（参考 `music-example.txt`） |
 
+## 图片托管
+
+图片不在本站仓库，而在独立仓库 [`ambitionmjl9201-assets`](https://github.com/AmbitionMjl9201/ambitionmjl9201-assets)，通过 jsDelivr CDN 引用（`https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/...`）。
+
+目录与命名约定：
+
+- `modeling/`：动态渲染图，命名 `日期-名字`（如 `2022-07-12-hammer.png`）
+- `games/`：游戏封面，命名 `日期-平台-游戏名`（如 `2025-12-12-ns-metroid-dread.jpg`）
+- `articles/<分类>/`：文章配图，命名 `英文游戏名+序号`（如 `probably-stolen01.png`）；分类为 guide / walkthrough / lore / idea / review / summary
+
 ## 已知限制
 
 纯静态站点没有后端，以下是妥协而非缺陷：
