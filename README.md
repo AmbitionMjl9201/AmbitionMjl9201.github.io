@@ -1,1 +1,70 @@
-# AmbitionMjl9201.github.io
+# 吾之野望 · 4mb1t10nX
+
+我的个人网站 —— 纯静态，零构建，托管在 GitHub Pages。
+
+🌐 **在线访问**：<https://ambitionmjl9201.github.io/>
+
+## 关于本站
+
+记录游戏、文章、日记与日常的个人站点。
+移动优先、响应式，支持浅色 / 深色主题（跟随系统 + 手动切换，本地记忆）。
+
+- 首页、关于、日记、文章、动态、游戏馆、友链
+- 文章按年份分组（88 篇：评测 / 攻略 / 考据 / 脑洞）
+- 动态按年份分组（电脑 / 生活 / 模型 / Blender）
+- 游戏馆：281 条通关记录的可视化 + 按年份 / 平台 / 全成就筛选
+- 站内本地音乐播放器（无自动播放，跨页记忆进度）
+- 旧站存档在 `classic/`，站内可切换
+
+## 技术栈
+
+- 纯原生 HTML + CSS + JavaScript，无框架、无构建步骤
+- 数据通过 JS 全局变量 / JSON 加载
+- GitHub Pages 直接托管（`main` 分支根目录）
+
+## 目录结构
+
+```
+├── index.html          首页
+├── about.html          关于
+├── diary.html          日记列表
+├── article.html        文章列表
+├── works.html          动态列表
+├── work.html           动态详情
+├── games.html          游戏馆
+├── friends.html        友链
+├── diary/              日记正文
+├── articles/           文章正文
+├── classic/            旧站存档
+└── assets/
+    ├── css/style.css   全站样式
+    ├── js/             各页面逻辑
+    ├── data/           数据文件
+    ├── music/          本地音乐
+    └── favicon.svg
+```
+
+## 本地预览
+
+无需构建，直接双击 `index.html` 即可预览（数据经 `<script>` 标签加载）。
+
+如需更接近线上，可起一个静态服务器：
+
+```bash
+python -m http.server
+# 然后打开 http://localhost:8000
+```
+
+## 添加 / 修改内容
+
+| 内容 | 做法 |
+| --- | --- |
+| 文章 | 在 `articles/` 新建 HTML，并在 `assets/data/articles-data.js` 加一条 |
+| 日记 | 在 `diary/` 新建 HTML |
+| 动态 | 编辑 `assets/data/works-data.js` |
+| 游戏 | 编辑 `assets/data/games-overrides.json`（手动覆盖）；批量数据在 `games.json` |
+| 音乐 | mp3 放进 `assets/music/`，在 `assets/data/music-data.js` 加一条（参考 `music-example.txt`） |
+
+## 部署
+
+推送 `main` 分支即自动发布（GitHub Pages），无需构建。旧站通过站内按钮跳转 `classic/`。
