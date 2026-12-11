@@ -2,12 +2,12 @@ window.WORKS = [
   {
     "id": "hammer",
     "title": "羊角锤",
-    "category": "blender",
+    "category": "3d",
     "date": "2022-07-12",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2022-07-12羊角锤.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -18,12 +18,12 @@ window.WORKS = [
   {
     "id": "doughnut",
     "title": "Doughnut",
-    "category": "blender",
+    "category": "3d",
     "date": "2022-07-14",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2022-07-14甜甜圈.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -34,12 +34,12 @@ window.WORKS = [
   {
     "id": "doughnuts-tea",
     "title": "Doughnuts and black tea",
-    "category": "blender",
+    "category": "3d",
     "date": "2022-07-15",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2022-07-15甜甜圈和红茶.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -50,12 +50,12 @@ window.WORKS = [
   {
     "id": "wakizashi",
     "title": "Wakizashi",
-    "category": "blender",
+    "category": "3d",
     "date": "2022-07-31",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2022-07-31胁差.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -66,12 +66,12 @@ window.WORKS = [
   {
     "id": "earphones",
     "title": "Earphones",
-    "category": "blender",
+    "category": "3d",
     "date": "2023-09-18",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2023-09-18入耳式耳机_2.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -82,12 +82,12 @@ window.WORKS = [
   {
     "id": "switch-model",
     "title": "Nintendo Switch",
-    "category": "blender",
+    "category": "3d",
     "date": "2023-09-20",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2023-09-20_Switch_2.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -98,19 +98,19 @@ window.WORKS = [
   {
     "id": "remember-me",
     "title": "Remember Me",
-    "category": "blender",
+    "category": "3d",
     "date": "2023-09-26",
     "desc": "I made this because I was playing the game \"Remember Me\".",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2023-09-26_勿忘我.jpg",
         "ratio": "16-9",
-        "caption": "图 1"
+        "caption": "图片"
       },
       {
-        "src": "",
+        "src": "assets/images/建模/2023-09-26_勿忘我动画.gif",
         "ratio": "16-9",
-        "caption": "图 2"
+        "caption": "动图"
       }
     ],
     "record": "https://steamcommunity.com/sharedfiles/filedetails/?id=3041449752",
@@ -119,12 +119,12 @@ window.WORKS = [
   {
     "id": "cel-shading-milk",
     "title": "Cel Shading_Milk",
-    "category": "blender",
+    "category": "3d",
     "date": "2024-03-16",
     "desc": "",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2024-03-16三渲二练习_牛奶3.png",
         "ratio": "16-9",
         "caption": ""
       }
@@ -135,12 +135,12 @@ window.WORKS = [
   {
     "id": "love",
     "title": "Love",
-    "category": "blender",
+    "category": "3d",
     "date": "2024-05-20",
     "desc": "正好今天520，给老婆（电脑）简单做了一个，感谢她近半年的陪伴（？）",
     "images": [
       {
-        "src": "",
+        "src": "assets/images/建模/2024-05-20-520修改2.png",
         "ratio": "16-9",
         "caption": ""
       }

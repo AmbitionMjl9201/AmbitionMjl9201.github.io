@@ -479,7 +479,7 @@ pre { background: var(--surface-2); border: 1px solid var(--line); border-radius
 .gallery .viewport { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-soft); }
 .gallery .track { display: flex; transition: transform 0.3s ease; }
 .gallery .slide { flex: 0 0 100%; display: grid; place-items: center; padding: 14px; }
-.gallery .slide img { max-width: 100%; max-height: 68vh; width: auto; height: auto; border-radius: var(--radius-sm); }
+.gallery .slide img { display: block; margin: 0 auto; max-width: 100%; max-height: 68vh; width: auto; height: auto; border-radius: var(--radius-sm); }
 .gallery .slide figure { margin: 0; width: 100%; text-align: center; }
 .gallery .slide .art-svg { width: 100%; max-height: 60vh; }
 .gallery .slide figcaption { font-size: 12px; color: var(--ink-3); margin-top: 8px; font-family: var(--mono); }

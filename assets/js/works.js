@@ -2,7 +2,7 @@
 (function () {
   var works = window.WORKS || [];
   var state = { cat: 'all' };
-  var WCATS = { all: '全部', pc: '电脑', life: '生活', model: '模型', blender: 'Blender' };
+  var WCATS = { all: '全部', pc: '电脑', life: '生活', model: '模型', '3d': '3D' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

@@ -5,7 +5,7 @@
   var host = document.getElementById('work-detail');
   if (!host) return;
 
-  var WCATS = { pc: '电脑', life: '生活', model: '模型', blender: 'Blender' };
+  var WCATS = { pc: '电脑', life: '生活', model: '模型', '3d': '3D' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
