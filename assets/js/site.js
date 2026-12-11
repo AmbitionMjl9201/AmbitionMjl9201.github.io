@@ -207,19 +207,51 @@
     var SEL = 'article.article, .resume, #work-detail, .work-post';
     var toast = el('div', 'copy-guard-toast', '禁止复制 · 内容已受保护');
     DOC.body.appendChild(toast);
+    var hasProtected = DOC.querySelector(SEL);
 
     var timer = null;
-    function warn(e) {
-      var t = e.target;
-      if (!t || !t.closest || !t.closest(SEL)) return;
-      e.preventDefault();
+    function showToast() {
       toast.classList.add('show');
       clearTimeout(timer);
       timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
     }
+    function inGuard(node) {
+      return node && node.closest ? node.closest(SEL) : null;
+    }
 
     ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
-      DOC.addEventListener(ev, warn);
+      DOC.addEventListener(ev, function (e) {
+        if (!inGuard(e.target)) return;
+        e.preventDefault();
+        showToast();
+      });
+    });
+
+    DOC.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      var k = (e.key || '').toLowerCase();
+      if (k !== 'c' && k !== 'x' && k !== 'a') return;
+      if (!hasProtected) return;
+      e.preventDefault();
+      showToast();
+    });
+  }
+
+  function setupCursorTrail() {
+    var down = false, last = 0;
+    DOC.addEventListener('mousedown', function () { down = true; });
+    DOC.addEventListener('mouseup', function () { down = false; });
+    DOC.addEventListener('mousemove', function (e) {
+      if (!down) return;
+      var now = Date.now();
+      if (now - last < 25) return;
+      last = now;
+      var d = DOC.createElement('span');
+      d.className = 'cursor-dot';
+      d.style.left = e.clientX + 'px';
+      d.style.top = e.clientY + 'px';
+      DOC.body.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 650);
     });
   }
 
@@ -241,6 +273,7 @@
     buildMusicPlayer();
     setupCopyGuard();
     setupClickRipple();
+    setupCursorTrail();
 
     
     if (window.matchMedia) {

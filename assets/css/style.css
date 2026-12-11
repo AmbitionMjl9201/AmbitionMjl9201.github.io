@@ -576,3 +576,6 @@ footer .sep { opacity: 0.4; }
 @keyframes click-ripple { 40% { opacity: 0.35; transform: scale(2.2); } 100% { opacity: 0; transform: scale(3.6); } }
 
 article.article, .resume, #work-detail { -webkit-user-select: none; user-select: none; }
+
+.cursor-dot { position: fixed; pointer-events: none; z-index: 9997; width: 7px; height: 7px; margin-left: -3.5px; margin-top: -3.5px; border-radius: 50%; background: var(--accent); opacity: 0.55; animation: cursor-dot 0.65s ease-out forwards; }
+@keyframes cursor-dot { to { opacity: 0; transform: scale(0.35); } }
