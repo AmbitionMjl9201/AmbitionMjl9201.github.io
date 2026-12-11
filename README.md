@@ -40,7 +40,6 @@
     ├── css/style.css   全站样式
     ├── js/             各页面逻辑
     ├── data/           数据文件
-    ├── music/          本地音乐
     └── favicon.svg
 ```
 
@@ -63,17 +62,18 @@ python -m http.server
 | 日记 | 在 `diary/` 新建 HTML |
 | 动态 | 编辑 `assets/data/works-data.js` |
 | 游戏 | 编辑 `assets/data/games-overrides.json`（手动覆盖）；批量数据在 `games.json` |
-| 音乐 | mp3 放进 `assets/music/`，在 `assets/data/music-data.js` 加一条（参考 `music-example.txt`） |
+| 音乐 | mp3 放进独立仓库的 `music/`，在 `assets/data/music-data.js` 加一条（src 用 jsDelivr 外链） |
 
-## 图片托管
+## 资源托管（图片 / 音乐）
 
-图片不在本站仓库，而在独立仓库 [`ambitionmjl9201-assets`](https://github.com/AmbitionMjl9201/ambitionmjl9201-assets)，通过 jsDelivr CDN 引用（`https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/...`）。
+图片、音乐等静态资源不在本站仓库，而在独立仓库 [`ambitionmjl9201-assets`](https://github.com/AmbitionMjl9201/ambitionmjl9201-assets)，通过 jsDelivr CDN 引用（`https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/...`）。
 
 目录与命名约定：
 
 - `modeling/`：动态渲染图，命名 `日期-名字`（如 `2022-07-12-hammer.png`）
 - `games/`：游戏封面，命名 `日期-平台-游戏名`（如 `2025-12-12-ns-metroid-dread.jpg`）
 - `articles/<分类>/`：文章配图，命名 `英文游戏名+序号`（如 `probably-stolen01.png`）；分类为 guide / walkthrough / lore / idea / review / summary
+- `music/`：背景音乐，命名 `歌名.mp3`（如 `Innocence.mp3`）
 
 ## 已知限制
 
@@ -84,7 +84,7 @@ python -m http.server
 - **搜索 / 筛选是前端过滤**：按标题、简介、标签做简单匹配，不是数据库检索，也不支持分词、拼音。
 - **内容手动维护**：无 CMS 后台，新增一篇内容通常要改两处（正文 HTML + 对应的数据文件）。
 - **封面自动化有限**：游戏封面靠自动匹配 + 手动覆盖，个别会有空白或错配，需人工修正。
-- **音乐直接托管在仓库**：mp3 占用仓库体积，换歌需手动放文件、改配置。
+- **音乐托管在独立仓库**：mp3 占的是图片仓库体积，换歌仍需手动放文件、改 `music-data.js`。
 - **复制保护是前端拦截**：只能挡住普通复制操作，其它手段可绕过，属于「防君子不防小人」。
 
 ## 部署

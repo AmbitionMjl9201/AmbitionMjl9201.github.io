@@ -167,7 +167,7 @@
       function load(i) {
         idx = (i + tracks.length) % tracks.length;
         var t = tracks[idx];
-        audio.src = basePrefix() + t.src;
+        audio.src = /^https?:\/\//i.test(t.src) ? t.src : (basePrefix() + t.src);
         tEl.textContent = t.title || '未命名';
         aEl.textContent = t.artist || '';
       }
