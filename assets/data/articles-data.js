@@ -74,7 +74,7 @@ window.ARTICLES = [
   {
     "title": "为什么帝王总拿个带十字架的球？十字圣球/王权宝球简单介绍",
     "type": "article",
-    "category": "lore",
+    "category": "idea",
     "date": "2026-06-14",
     "cover": "",
     "excerpt": "",
@@ -92,7 +92,7 @@ window.ARTICLES = [
   {
     "title": "独爱高铁时代的豪华蒸汽机车？一个B社结晶粉的记录",
     "type": "article",
-    "category": "idea",
+    "category": "review",
     "date": "2026-04-07",
     "cover": "",
     "excerpt": "",
@@ -182,7 +182,7 @@ window.ARTICLES = [
   {
     "title": "驶向“应许之地”——清教徒的五月花号远征",
     "type": "article",
-    "category": "lore",
+    "category": "idea",
     "date": "2025-12-28",
     "cover": "",
     "excerpt": "",
@@ -200,7 +200,7 @@ window.ARTICLES = [
   {
     "title": "历史现实比游戏更硬核，清朝如何数清它的人民？",
     "type": "article",
-    "category": "lore",
+    "category": "idea",
     "date": "2025-12-05",
     "cover": "",
     "excerpt": "",
@@ -218,7 +218,7 @@ window.ARTICLES = [
   {
     "title": "橘里橘气、百合控狂喜？评女同性恋小说《橘子不是唯一的水果》",
     "type": "article",
-    "category": "review",
+    "category": "idea",
     "date": "2025-11-15",
     "cover": "",
     "excerpt": "",
@@ -236,7 +236,7 @@ window.ARTICLES = [
   {
     "title": "【十字军之王3】光辉神王！东南亚曼荼罗制及相关成就考据详解攻略（溥天之下DLC）",
     "type": "article",
-    "category": "lore",
+    "category": "walkthrough",
     "date": "2025-11-01",
     "cover": "",
     "excerpt": "",
@@ -308,7 +308,7 @@ window.ARTICLES = [
   {
     "title": "【整活】成为步兵指挥员！陆军作战指挥控制基础教学",
     "type": "article",
-    "category": "walkthrough",
+    "category": "idea",
     "date": "2025-08-10",
     "cover": "",
     "excerpt": "",
