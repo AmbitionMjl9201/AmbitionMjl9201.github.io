@@ -204,25 +204,22 @@
   }
 
   function setupCopyGuard() {
-    var targets = DOC.querySelectorAll('article.article, .resume');
-    if (!targets.length) return;
-
+    var SEL = 'article.article, .resume, #work-detail';
     var toast = el('div', 'copy-guard-toast', '禁止复制 · 内容已受保护');
     DOC.body.appendChild(toast);
 
     var timer = null;
     function warn(e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest(SEL)) return;
       e.preventDefault();
       toast.classList.add('show');
       clearTimeout(timer);
       timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
     }
 
-    var evs = ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'];
-    targets.forEach(function (t) {
-      evs.forEach(function (ev) {
-        t.addEventListener(ev, warn);
-      });
+    ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
+      DOC.addEventListener(ev, warn);
     });
   }
 
