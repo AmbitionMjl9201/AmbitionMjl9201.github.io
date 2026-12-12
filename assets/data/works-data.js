@@ -158,17 +158,17 @@ window.WORKS = [
       {
         "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/pc/2026-12-01-3DMark01.png",
         "ratio": "16-9",
-        "caption": "图一"
+        "caption": ""
       },
       {
         "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/pc/2026-12-01-3DMark02.png",
         "ratio": "16-9",
-        "caption": "图二"
+        "caption": ""
       },
       {
         "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/pc/2026-12-01-3DMark03.jpg",
         "ratio": "16-9",
-        "caption": "图三"
+        "caption": ""
       }
     ],
     "record": "https://www.zhihu.com/pin/2111108885696210413",
@@ -361,7 +361,7 @@ window.WORKS = [
     "title": "男朋友送的万代RG强袭自由高达",
     "category": "model",
     "date": "2026-11-09",
-    "desc": "为了给凯尔希补款凑包邮，在B站上花136买的一款高达。\n之前过生日 BCSC70 帮我清空购物车，把凯尔希和它的钱付了（图五），算是他送的。\n拼完才知道为什么那么便宜了，除了好看一无是处，我的眼光害了他（悲）\n至于为什么我拍照的时候它是躺着的？因为背包太重了根本站不住。\n它作为一款老RG，骨架僵硬的同时又非常软，别的部件还老是掉，我根本不敢摆姿势，所以只能这样拍照了。\n纪念一下吧，也是好久没拼高达了，虽然感觉各方面都很离谱，而且拍不出来那种感觉。",
+    "desc": "为了给凯尔希补款凑包邮，在B站上花136买的一款高达。\n之前过生日 @BCSC70 帮我清空购物车，把凯尔希和它的钱付了（图五），算是他送的。\n拼完才知道为什么那么便宜了，除了好看一无是处，我的眼光害了他（悲）\n至于为什么我拍照的时候它是躺着的？因为背包太重了根本站不住。\n它作为一款老RG，骨架僵硬的同时又非常软，别的部件还老是掉，我根本不敢摆姿势，所以只能这样拍照了。\n纪念一下吧，也是好久没拼高达了，虽然感觉各方面都很离谱，而且拍不出来那种感觉。",
     "images": [
       {
         "src": "https://cdn.jsdelivr.net/gh/AmbitionMjl9201/ambitionmjl9201-assets@main/model/2026-11-09-01.jpg",
