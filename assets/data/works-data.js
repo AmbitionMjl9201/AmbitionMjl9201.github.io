@@ -171,8 +171,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.zhihu.com/pin/2111108885696210413",
-    "project": "work.html?id=steel-nomad"
+    "record": "https://www.zhihu.com/pin/2111108885696210413"
   },
   {
     "id": "hg-gundam-2",
@@ -192,8 +191,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4c8a6f066624&new_post_share_style_v2=1",
-    "project": "work.html?id=hg-gundam-2"
+    "record": "https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4c8a6f066624&new_post_share_style_v2=1"
   },
   {
     "id": "mg-eclipse",
@@ -213,8 +211,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.bilibili.com/opus/1011025886943641618",
-    "project": "work.html?id=mg-eclipse"
+    "record": "https://www.bilibili.com/opus/1011025886943641618"
   },
   {
     "id": "mecha-girl-1",
@@ -239,8 +236,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.bilibili.com/opus/1021163895233970176",
-    "project": "work.html?id=mecha-girl-1"
+    "record": "https://www.bilibili.com/opus/1021163895233970176"
   },
   {
     "id": "tastil",
@@ -275,8 +271,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.bilibili.com/opus/1044943239397769236",
-    "project": "work.html?id=tastil"
+    "record": "https://www.bilibili.com/opus/1044943239397769236"
   },
   {
     "id": "mg-kyrios",
@@ -306,8 +301,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.bilibili.com/opus/1052023621833195544",
-    "project": "work.html?id=mg-kyrios"
+    "record": "https://www.bilibili.com/opus/1052023621833195544"
   },
   {
     "id": "castle-3",
@@ -337,8 +331,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.bilibili.com/opus/1118753910243196928",
-    "project": "work.html?id=castle-3"
+    "record": "https://www.bilibili.com/opus/1118753910243196928"
   },
   {
     "id": "mecha-girl-2",
@@ -353,8 +346,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.zhihu.com/pin/1999590686463395520",
-    "project": "work.html?id=mecha-girl-2"
+    "record": "https://www.zhihu.com/pin/1999590686463395520"
   },
   {
     "id": "rg-strike-freedom",
@@ -389,8 +381,7 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.zhihu.com/pin/2103174112566949717",
-    "project": "work.html?id=rg-strike-freedom"
+    "record": "https://www.zhihu.com/pin/2103174112566949717"
   },
   {
     "id": "rhodes-island",
@@ -435,7 +426,6 @@ window.WORKS = [
         "caption": ""
       }
     ],
-    "record": "https://www.zhihu.com/pin/2084428302815589689",
-    "project": "work.html?id=rhodes-island"
+    "record": "https://www.zhihu.com/pin/2084428302815589689"
   }
 ];
