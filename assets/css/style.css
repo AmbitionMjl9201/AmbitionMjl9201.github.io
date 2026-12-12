@@ -579,3 +579,5 @@ article.article, .resume, #work-detail { -webkit-user-select: none; user-select:
 
 .cursor-dot { position: fixed; pointer-events: none; z-index: 9997; width: 7px; height: 7px; margin-left: -3.5px; margin-top: -3.5px; border-radius: 50%; background: var(--accent); opacity: 0.55; animation: cursor-dot 0.65s ease-out forwards; }
 @keyframes cursor-dot { to { opacity: 0; transform: scale(0.35); } }
+
+.mention { color: var(--accent); font-weight: 600; }

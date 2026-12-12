@@ -4,6 +4,15 @@
   var state = { cat: 'all' };
   var WCATS = { all: '全部', pc: '电脑', life: '生活', model: '模型', '3d': '3D' };
 
+  function mentions(s) {
+    return esc(s).replace(/@([A-Za-z0-9_]+)/g, '<span class="mention">@$1</span>');
+  }
+
+  function excerpt(s, n) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return t.length > n ? t.slice(0, n) + '…' : t;
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -66,9 +75,9 @@
       a.innerHTML =
         '<div class="img">' + thumb(w) + '</div>' +
         '<div class="bd">' +
-          '<h3>' + esc(w.title) + '</h3>' +
+          '<h3>' + mentions(w.title) + '</h3>' +
           '<div class="meta">' + esc(w.date) + ' · ' + esc(WCATS[w.category] || w.category) + '</div>' +
-          (w.desc ? '<p>' + esc(w.desc) + '</p>' : '') +
+          (w.desc ? '<p>' + mentions(excerpt(w.desc, 80)) + '</p>' : '') +
         '</div>';
       grid.appendChild(a);
     });

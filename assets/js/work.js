@@ -7,6 +7,16 @@
 
   var WCATS = { pc: '电脑', life: '生活', model: '模型', '3d': '3D' };
 
+  function mentions(s) {
+    return esc(s).replace(/@([A-Za-z0-9_]+)/g, '<span class="mention">@$1</span>');
+  }
+
+  function descHTML(s) {
+    return mentions(s).split(/\n{2,}/).map(function (p) {
+      return '<p>' + p.replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -36,9 +46,9 @@
     '<article class="work-post">' +
       '<div class="gallery"><div class="viewport"><div class="track">' + slides + '</div></div></div>' +
       '<div class="bd">' +
-        '<h2>' + esc(work.title) + '</h2>' +
+        '<h2>' + mentions(work.title) + '</h2>' +
         '<div class="meta">' + esc(work.date) + ' · ' + esc(WCATS[work.category] || work.category) + '</div>' +
-        '<p>' + esc(work.desc) + '</p>' +
+        descHTML(work.desc) +
         '<div class="links">' + links + '</div>' +
       '</div>' +
     '</article>';
